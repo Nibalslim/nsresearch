@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NS Research — Open-source AI research</title>
+<meta name="description" content="NS Research is a small independent research organization building open-source AI tools: coding agents, desktop assistants, streaming discovery, and WiFi sensing.">
+<link rel="stylesheet" href="assets/style.css">
+<script>
+  /* ============================================================
+     ORGANIZATION NAME — change it here, it updates everywhere.
+     ============================================================ */
+  const ORG_NAME = "NS Research";
+  const ORG_EMAIL = "hello@example.com"; // TODO: replace with domain email
+  document.addEventListener("DOMContentLoaded", () => {
+    document.title = document.title.replaceAll("NS Research", ORG_NAME);
+    document.querySelectorAll("[data-org]").forEach(el => {
+      el.textContent = el.textContent.replaceAll("NS Research", ORG_NAME);
+    });
+    const mail = document.getElementById("contact-email");
+    if (mail) { mail.textContent = ORG_EMAIL; mail.href = "mailto:" + ORG_EMAIL; }
+  });
+</script>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#" data-org>Sleem<span> Labs</span></a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Independent research · Open source</p>
+      <h1>We build AI tools in the open, and ship them.</h1>
+      <p data-org>NS Research is a small research organization working on coding agents, desktop AI assistants, and applied sensing. Everything we publish is open source and tested against its own specification.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">See our projects</a>
+        <a class="btn ghost" href="https://github.com/Nibalslim" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">01</span><h2>About</h2></div>
+      <p class="lede" data-org>NS Research was founded by Nibal Sleem, a computer science researcher based in Lebanon. We are deliberately small: a focused team building practical AI software rather than demos.</p>
+      <p class="lede">Our standard is simple — if we claim something works, it is tested, documented, and available for anyone to inspect. Where a system is simulated or untested on real hardware, we say so plainly.</p>
+    </div>
+  </section>
+
+  <section id="research">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">02</span><h2>Research focus</h2></div>
+      <div class="focus">
+        <div>
+          <h3>Coding agents</h3>
+          <p>Hosted and open-weight models for software engineering, agent tooling, and the interfaces developers actually work in.</p>
+        </div>
+        <div>
+          <h3>Desktop AI</h3>
+          <p>Assistants that operate a real computer — verified multi-step plans, memory, and safety gates with an audit trail.</p>
+        </div>
+        <div>
+          <h3>Streaming discovery</h3>
+          <p>Live search across catalogs and countries so people can find where a film or series is actually available.</p>
+        </div>
+        <div>
+          <h3>WiFi sensing</h3>
+          <p>Channel state information (CSI) from commodity hardware for presence and intrusion detection, without cameras.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">03</span><h2>Projects</h2></div>
+      <div class="projects">
+
+        <article class="project">
+          <p class="tag">Desktop AI</p>
+          <h3>JARVIS</h3>
+          <p>A Windows desktop AI assistant that classifies input as question or command, answers with gated web search, and executes commands as verified multi-step plans. Persistent memory with encrypted secrets, a kill switch, a safety gate, and a full audit log.</p>
+          <div class="meta">
+            <span class="status">Published · MIT</span>
+            <span class="links"><a href="https://github.com/Nibalslim/JARVIS" target="_blank" rel="noopener">GitHub ↗</a></span>
+          </div>
+        </article>
+
+        <article class="project">
+          <p class="tag">Streaming discovery</p>
+          <h3>OneScreen</h3>
+          <p>Search any film or series and see where it streams, rents, or sells in your country — live catalog search across 139 countries with posters, ratings, and trailers. No account, no API key: open the page and search.</p>
+          <div class="meta">
+            <span class="status">Live</span>
+            <span class="links">
+              <a href="https://onescreen-inky.vercel.app/" target="_blank" rel="noopener">Visit ↗</a>
+              <a href="https://github.com/Nibalslim/onescreen" target="_blank" rel="noopener">GitHub ↗</a>
+            </span>
+          </div>
+        </article>
+
+        <article class="project">
+          <p class="tag">Privacy tooling</p>
+          <h3>Robin for Windows</h3>
+          <p>A Windows port of the open-source Robin dark-web search engine, with the original MIT attribution preserved. Independently reviewed before release, with 316 automated tests passing.</p>
+          <div class="meta">
+            <span class="status">Published · MIT</span>
+            <span class="links"><a href="https://github.com/Nibalslim/robin-windows" target="_blank" rel="noopener">GitHub ↗</a></span>
+          </div>
+        </article>
+
+        <article class="project">
+          <p class="tag">WiFi sensing</p>
+          <h3>RoomSense CSI</h3>
+          <p>Intrusion detection from WiFi channel state information: a Python core, a TypeScript dashboard, and ESP32 firmware. Live hardware connection is the primary path; simulation is clearly labeled. 70 of 70 tests passing.</p>
+          <div class="meta">
+            <span class="status">Published · MIT</span>
+            <span class="links"><a href="https://github.com/Nibalslim/roomsense-csi" target="_blank" rel="noopener">GitHub ↗</a></span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">04</span><h2>Contact</h2></div>
+      <p>For research collaboration, model access, or questions about our projects, reach us by email. You can also find all of our work on GitHub.</p>
+      <p class="email"><a id="contact-email" href="mailto:hello@example.com">hello@example.com</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span data-org>© 2026 NS Research. All projects open source under MIT unless noted.</span>
+    <span><a href="https://github.com/Nibalslim" target="_blank" rel="noopener">github.com/Nibalslim</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
