@@ -436,6 +436,29 @@ aside::-webkit-scrollbar,.sidebar::-webkit-scrollbar{display:none}
 @media(max-width:640px){.about-criteria{grid-template-columns:1fr}}
 .about-criteria .crit-num{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--accent);margin-bottom:10px}
 @media(max-width:640px){.about-stories{grid-template-columns:1fr}}
+
+/* Updates, Careers, Contact form */
+.posts{list-style:none;margin-top:8px;border-top:1px solid var(--line)}
+.post{padding:34px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:200px 1fr;gap:12px 40px}
+.post-meta{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);padding-top:7px;line-height:1.7}
+.post h3{font-family:var(--serif);font-size:25px;font-weight:600;line-height:1.3;margin-bottom:12px}
+.post p{color:var(--muted);font-size:15.5px;max-width:700px}
+.post p + p{margin-top:12px}
+.post .post-link{display:inline-block;margin-top:16px;font-weight:600;font-size:14.5px;text-decoration:none}
+.post .post-link:hover{color:var(--accent)}
+.role-card ul{margin:14px 0 0;padding-left:18px;color:var(--muted);font-size:14.5px;line-height:1.65}
+.role-card li + li{margin-top:6px}
+.role-card .apply{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.role-card .apply a{font-weight:600;text-decoration:none}
+.role-card .apply a:hover{color:var(--accent)}
+#contact-form{margin-top:36px;max-width:640px;display:grid;gap:14px}
+#contact-form label{display:grid;gap:7px;font-size:14px;font-weight:600}
+#contact-form input,#contact-form textarea{width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:15.5px;font-weight:400}
+#contact-form textarea{min-height:150px;resize:vertical}
+#contact-form input:focus,#contact-form textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+#contact-form button{justify-self:start;padding:13px 26px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+#contact-form button:hover{background:var(--accent);border-color:var(--accent)}
+@media(max-width:760px){.post{grid-template-columns:1fr}.post-meta{padding-top:0}}
 </style>
 <script>
   /* ============================================================
@@ -477,8 +500,10 @@ aside::-webkit-scrollbar,.sidebar::-webkit-scrollbar{display:none}
       <a href="#projects" data-tab="projects" role="tab"><span class="tab-num">03</span><span class="tab-name">Projects</span><span class="tab-arrow" aria-hidden="true">→</span></a>
       <a href="#publications" data-tab="publications" role="tab"><span class="tab-num">04</span><span class="tab-name">Publications</span><span class="tab-arrow" aria-hidden="true">→</span></a>
       <a href="#team" data-tab="team" role="tab"><span class="tab-num">05</span><span class="tab-name">Team</span><span class="tab-arrow" aria-hidden="true">→</span></a>
-      <a href="#work-with-us" data-tab="sales" role="tab"><span class="tab-num">06</span><span class="tab-name">Sales</span><span class="tab-arrow" aria-hidden="true">→</span></a>
-      <a href="#contact" data-tab="contact" role="tab"><span class="tab-num">07</span><span class="tab-name">Contact</span><span class="tab-arrow" aria-hidden="true">→</span></a>
+      <a href="#updates" data-tab="updates" role="tab"><span class="tab-num">06</span><span class="tab-name">Updates</span><span class="tab-arrow" aria-hidden="true">→</span></a>
+      <a href="#careers" data-tab="careers" role="tab"><span class="tab-num">07</span><span class="tab-name">Careers</span><span class="tab-arrow" aria-hidden="true">→</span></a>
+      <a href="#work-with-us" data-tab="sales" role="tab"><span class="tab-num">08</span><span class="tab-name">Sales</span><span class="tab-arrow" aria-hidden="true">→</span></a>
+      <a href="#contact" data-tab="contact" role="tab"><span class="tab-num">09</span><span class="tab-name">Contact</span><span class="tab-arrow" aria-hidden="true">→</span></a>
   </nav>
   <div class="side-foot">
     <p class="side-foot-label">Get in touch</p>
@@ -821,14 +846,87 @@ aside::-webkit-scrollbar,.sidebar::-webkit-scrollbar{display:none}
     </div>
   </section>
 
+
+  <section id="updates" class="tab-panel" data-panel="updates">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">06</span><h2>Updates</h2></div>
+      <p class="lede">News from the lab — releases, milestones, and what we are building next. The same standard as our projects: what is live is live, what is upcoming is labeled upcoming.</p>
+      <ol class="posts">
+        <li class="post">
+          <p class="post-meta">December 16, 2026<br>Announcement</p>
+          <div>
+            <h3>NS Research is live at nsresearch.me</h3>
+            <p>NS Research now has a public home: this site, company email, and a LinkedIn company page. Everything we have published — JARVIS, OneScreen, Robin for Windows, and RoomSense CSI — is collected here with honest status labels, test counts, and links to the code.</p>
+            <p>We are a team of 6 and growing, working with MUBS University and ABAAD on awareness and research initiatives, and with smaller companies building software for delivery apps in rural areas. Sales and pilot enquiries go to sales@nsresearch.me — no payments upfront: we agree scope first, build, and you pay when it works.</p>
+            <a class="post-link" href="#projects" data-tab="projects">See our projects →</a>
+          </div>
+        </li>
+        <li class="post">
+          <p class="post-meta">December 15, 2026<br>Releases</p>
+          <div>
+            <h3>Three projects published, OneScreen goes live</h3>
+            <p>JARVIS, our safety-gated Windows desktop AI assistant, was published under MIT with 104 tests passing and a green Windows CI build. Robin for Windows — our reviewed port of the open-source Robin dark-web search engine, upstream MIT attribution kept — shipped with 316 tests passing. RoomSense CSI, WiFi-based intrusion detection with no cameras, was published with 70/70 tests; live ESP32 connection is the primary path and simulation is labeled simulated.</p>
+            <p>OneScreen also went live: true live streaming-availability search across 139 countries, with posters, ratings, and trailers — no account, no API key, just open the page and search.</p>
+            <a class="post-link" href="#publications" data-tab="publications">Read the publications →</a>
+          </div>
+        </li>
+        <li class="post">
+          <p class="post-meta">December 2026<br>Roadmap</p>
+          <div>
+            <h3>Our 2027 roadmap: smart infrastructure and everyday services</h3>
+            <p>Next year we move from screens into the physical world. Better OpenCode (Q1 2027) attacks coding-agent setup: one-click tool connection instead of OAuth clients and JSON files. Q2 brings RFID/QR smart parking meters, prepaid electricity and water meters with app top-up, and a plain-language AI medicine assistant — information only, never medical advice.</p>
+            <p>Later in 2027: building generator billing, water-tank monitoring with one-tap delivery, a private-bus tracker with live location and “not working today” status, school air-quality sensors, smart waste bins, and pharmacy cold-chain monitoring. These are targets, not promises — dates move with pilots and field testing, and we will say so when they do.</p>
+            <a class="post-link" href="#projects" data-tab="projects">See the full timeline →</a>
+          </div>
+        </li>
+        <li class="post">
+          <p class="post-meta">December 2026<br>Team</p>
+          <div>
+            <h3>A team of 6, and growing</h3>
+            <p>NS Research is founder Nibal Sleem — white-hat cybersecurity researcher, software developer, and AI researcher — with five employees across software development, cybersecurity research, AI engineering, and product design.</p>
+            <p>We are hiring into that growth. If you build things that have to work in the real world — and you are honest about what is tested, simulated, or still upcoming — take a look at our open roles.</p>
+            <a class="post-link" href="#careers" data-tab="careers">See open roles →</a>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="careers" class="tab-panel" data-panel="careers">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">07</span><h2>Careers</h2></div>
+      <p class="lede">We are a team of 6 and growing. We build AI tools, cybersecurity research, and smart infrastructure that has to work in the real world — intermittent connectivity, low-cost hardware, and users who should never need a manual.</p>
+      <p class="research-note">To apply for any role, email <a href="mailto:support@nsresearch.me">support@nsresearch.me</a> with the role in the subject line, your CV, and links to work you have shipped (GitHub, portfolio, or live products). Tell us plainly what you built, how you tested it, and what is still unproven — that honesty is the interview before the interview.</p>
+      <div class="projects" style="margin-top:44px">
+        <article class="project role-card"><p class="tag">Engineering</p><h3>Software Developer</h3><p>Build and maintain core systems across our published and upcoming products — backend services, APIs, deployment, and the dashboards people actually use.</p><ul><li>Python and/or TypeScript, databases, production releases</li><li>Automated testing as a habit, not an afterthought</li><li>Comfortable debugging edge cases on real devices and real networks</li></ul><div class="apply"><a href="mailto:support@nsresearch.me?subject=Application%20—%20Software%20Developer">Apply via support@nsresearch.me ↗</a></div></article>
+        <article class="project role-card"><p class="tag">AI Research</p><h3>AI Engineer</h3><p>Work on coding agents, model integration, and applied machine-learning prototypes — from JARVIS agent workflows to the upcoming AI medicine assistant.</p><ul><li>Agent workflows, tool use, and model evaluation</li><li>Measuring whether a model completes real work, not just demos well</li><li>Clear thinking about safety gates and failure modes</li></ul><div class="apply"><a href="mailto:support@nsresearch.me?subject=Application%20—%20AI%20Engineer">Apply via support@nsresearch.me ↗</a></div></article>
+        <article class="project role-card"><p class="tag">Security</p><h3>Cybersecurity Researcher</h3><p>Lead security reviews across NS Research projects, design safety gates and audit logging, and build defensive tooling that finds weaknesses before attackers do.</p><ul><li>Vulnerability research, penetration testing, threat modelling</li><li>Secure-by-default design for AI systems that touch real computers</li><li>White-hat disclosure and honest reporting</li></ul><div class="apply"><a href="mailto:support@nsresearch.me?subject=Application%20—%20Cybersecurity%20Researcher">Apply via support@nsresearch.me ↗</a></div></article>
+        <article class="project role-card"><p class="tag">Hardware · IoT</p><h3>Embedded / IoT Engineer</h3><p>Build the hardware side of our 2027 smart-infrastructure line: parking and utility meters, tank and air-quality sensors, and pharmacy cold-chain monitors.</p><ul><li>ESP32-class firmware and low-cost sensor design</li><li>Systems that keep working through power and connectivity drops</li><li>Field testing — and saying plainly what is not yet proven</li></ul><div class="apply"><a href="mailto:support@nsresearch.me?subject=Application%20—%20Embedded%20%2F%20IoT%20Engineer">Apply via support@nsresearch.me ↗</a></div></article>
+        <article class="project role-card"><p class="tag">Design</p><h3>Product Designer</h3><p>Shape interfaces across our tools so complex research systems stay simple enough to open and use without setup — and honest about what is live, simulated, or upcoming.</p><ul><li>UX research and visual design systems</li><li>Prototyping flows for web and mobile products</li><li>Design that does not look vibe-coded</li></ul><div class="apply"><a href="mailto:support@nsresearch.me?subject=Application%20—%20Product%20Designer">Apply via support@nsresearch.me ↗</a></div></article>
+        <article class="project role-card"><p class="tag">Research</p><h3>Research Intern</h3><p>Join a project team for a defined piece of work — a prototype, an evaluation, a field test — and publish what you find, including the failures.</p><ul><li>Students and recent graduates in CS, electronics, or related fields</li><li>Curiosity about AI, sensing, or smart infrastructure</li><li>Willingness to write up results honestly</li></ul><div class="apply"><a href="mailto:support@nsresearch.me?subject=Application%20—%20Research%20Intern">Apply via support@nsresearch.me ↗</a></div></article>
+      </div>
+      <p class="research-note">No role that fits? Email <a href="mailto:support@nsresearch.me">support@nsresearch.me</a> anyway and tell us what you would build here.</p>
+    </div>
+  </section>
+
   <section id="services" class="tab-panel" data-panel="sales"><div class="wrap"><div class="sec-head"><span class="num">07</span><h2>Services</h2></div><p class="lede">AI research and prototyping, cybersecurity research, custom software for delivery and rural-area platforms, and open-source tooling.</p><p class="lede">We are growing — interested in research, software or security work with us? Contact <a href="mailto:sales@nsresearch.me">sales@nsresearch.me</a>.</p></div></section>
 <section id="work-with-us" class="tab-panel" data-panel="sales"><div class="wrap"><div class="sec-head"><span class="num">08</span><h2>Work with us</h2></div><p class="lede">Have an idea? Contact <a href="mailto:sales@nsresearch.me">sales@nsresearch.me</a> and we can build it for you — AI tools, cybersecurity research, custom software and delivery platforms.</p><p class="lede">No payments upfront. We agree scope first, build, and you pay when it works.</p><p class="lede">Join our mailing list for project releases and research updates.</p><form id="ml-form" action="https://formsubmit.co/5c6e3e90648024f0665123197dd34d6a" method="POST" target="ml-frame"><input type="hidden" name="_subject" value="Join mailing list"><input type="hidden" name="_captcha" value="false"><input type="email" name="email" required placeholder="you@email.com" style="padding:12px;border:1px solid #ccc;border-radius:8px;min-width:240px"> <button type="submit" style="padding:12px 20px;border-radius:8px;cursor:pointer">Join mailing list</button><span id="ml-msg"></span></form><iframe name="ml-frame" style="display:none"></iframe><script>document.getElementById('ml-form').addEventListener('submit',()=>{const d=document.createElement('div');d.innerHTML='<div style="font-size:42px">✓</div><b style="font-size:22px">Thanks for joining!</b><br><span style="opacity:.7">Welcome to NS Research updates.</span>';d.style.cssText='position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;color:#111;padding:36px 44px;border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.25);z-index:9999;text-align:center;line-height:1.6';document.body.appendChild(d);this.reset();setTimeout(()=>d.remove(),4000)})</script></div></section>
 <section id="contact" class="tab-panel contact" data-panel="contact">
     <div class="wrap">
-      <div class="sec-head"><span class="num">07</span><h2>Contact</h2></div>
-      <p>For research collaboration, model access, or questions about our projects, reach us by email. You can also find all of our work on GitHub.</p>
+      <div class="sec-head"><span class="num">09</span><h2>Contact</h2></div>
+      <p>For research collaboration, model access, or questions about our projects, reach us by email — or send a message with the form below. You can also find all of our work on GitHub.</p>
       <p class="email"><a href="mailto:support@nsresearch.me">support@nsresearch.me</a></p><p class="lede">Founder: <a href="mailto:nibal@nsresearch.me">nibal@nsresearch.me</a></p>
       <p><a href="https://www.linkedin.com/company/nsresearch">LinkedIn — NS Research</a> · <a href="https://www.linkedin.com/in/nibal-sleem-19692925a">Nibal Sleem</a></p>
+      <form id="contact-form" action="https://formsubmit.co/5c6e3e90648024f0665123197dd34d6a" method="POST" target="contact-frame">
+        <input type="hidden" name="_subject" value="Contact form — nsresearch.me">
+        <input type="hidden" name="_captcha" value="false">
+        <label>Your name<input type="text" name="name" required placeholder="Your name" autocomplete="name"></label>
+        <label>Your email<input type="email" name="email" required placeholder="you@email.com" autocomplete="email"></label>
+        <label>Message<textarea name="message" required placeholder="How can we help?"></textarea></label>
+        <button type="submit">Send message</button>
+      </form>
+      <iframe name="contact-frame" title="Contact form submission" style="display:none"></iframe>
+      <script>document.getElementById('contact-form').addEventListener('submit',function(){var d=document.createElement('div');d.innerHTML='<div style="font-size:42px">✓</div><b style="font-size:22px">Thanks for reaching out!</b><br><span style="opacity:.7">Your message is on its way — we will reply by email.</span>';d.style.cssText='position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;color:#111;padding:36px 44px;border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.25);z-index:9999;text-align:center;line-height:1.6';document.body.appendChild(d);this.reset();setTimeout(function(){d.remove()},4000);});</script>
     </div>
   </section>
     </div>
