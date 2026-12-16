@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NS Research — Open-source AI research</title>
 <meta name="description" content="NS Research is a small independent research organization building open-source AI tools: coding agents, desktop assistants, streaming discovery, and WiFi sensing.">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
 <link rel="stylesheet" href="assets/style.css">
 <script>
   /* ============================================================
@@ -26,11 +27,13 @@
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#" data-org>NS<span> Research</span></a>
+    <a class="brand" href="#"><img src="assets/logo.svg" alt="" width="34" height="34"><span data-org>NS Research</span></a>
     <nav>
       <a href="#about">About</a>
       <a href="#research">Research</a>
       <a href="#projects">Projects</a>
+      <a href="#publications">Publications</a>
+      <a href="#team">Team</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -46,6 +49,12 @@
         <a class="btn primary" href="#projects">See our projects</a>
         <a class="btn ghost" href="https://github.com/Nibalslim" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
+      <dl class="stats">
+        <div><dt>4</dt><dd>Published open-source projects</dd></div>
+        <div><dt>490</dt><dd>Automated tests across JARVIS, Robin &amp; RoomSense</dd></div>
+        <div><dt>139</dt><dd>Countries covered by OneScreen live search</dd></div>
+        <div><dt>MIT</dt><dd>License on published code, unless noted</dd></div>
+      </dl>
     </div>
   </div>
 
@@ -59,7 +68,8 @@
 
   <section id="research">
     <div class="wrap">
-      <div class="sec-head"><span class="num">02</span><h2>Research focus</h2></div>
+      <div class="sec-head"><span class="num">02</span><h2>Research areas</h2></div>
+      <p class="lede">Four applied areas, one standard: working systems, published code, and results stated with their limits — including what has not yet been tested on real hardware.</p>
       <div class="focus">
         <div>
           <h3>Coding agents</h3>
@@ -89,7 +99,7 @@
         <article class="project">
           <p class="tag">Desktop AI</p>
           <h3>JARVIS</h3>
-          <p>A Windows desktop AI assistant that classifies input as question or command, answers with gated web search, and executes commands as verified multi-step plans. Persistent memory with encrypted secrets, a kill switch, a safety gate, and a full audit log.</p>
+          <p>A Windows desktop AI assistant that classifies input as question or command, answers with gated web search, and executes commands as verified multi-step plans. Persistent memory with encrypted secrets, a kill switch, a safety gate, and a full audit log. Verified before release: 104 automated tests passing (1 skipped), clean secret scan, and a green Windows build in CI.</p>
           <div class="meta">
             <span class="status">Published · MIT</span>
             <span class="links"><a href="https://github.com/Nibalslim/JARVIS" target="_blank" rel="noopener">GitHub ↗</a></span>
@@ -99,7 +109,7 @@
         <article class="project">
           <p class="tag">Streaming discovery</p>
           <h3>OneScreen</h3>
-          <p>Search any film or series and see where it streams, rents, or sells in your country — live catalog search across 139 countries with posters, ratings, and trailers. No account, no API key: open the page and search.</p>
+          <p>Search any film or series and see where it streams, rents, or sells in your country — live catalog search across 139 countries with posters, ratings, and trailers. No account, no API key: open the page and search. True live search via a serverless proxy — the static catalog fallback is labeled as such.</p>
           <div class="meta">
             <span class="status">Live</span>
             <span class="links">
@@ -133,9 +143,66 @@
     </div>
   </section>
 
+  <section id="publications">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">04</span><h2>Publications &amp; technical reports</h2></div>
+      <p class="lede">Software releases and technical notes. Each entry links to the public repository, where code, documentation, and test suites can be inspected directly.</p>
+      <ol class="pubs">
+        <li>
+          <p class="pub-meta">Software release · December 2026 · MIT</p>
+          <h3><a href="https://github.com/Nibalslim/JARVIS" target="_blank" rel="noopener">JARVIS: a verified-plan desktop AI assistant for Windows</a></h3>
+          <p>Question/command classification, gated web search, multi-step plan execution with a safety gate, encrypted persistent memory, kill switch, and audit log. 104 tests passing; Windows CI build green. Hands-on hardware testing ongoing and stated as such.</p>
+        </li>
+        <li>
+          <p class="pub-meta">Live system · December 2026</p>
+          <h3><a href="https://onescreen-inky.vercel.app/" target="_blank" rel="noopener">OneScreen: live streaming availability search across 139 countries</a></h3>
+          <p>Real-time catalog search (stream / rent / buy) with posters, ratings, and trailers, served with no account or API key for end users. Source: <a href="https://github.com/Nibalslim/onescreen" target="_blank" rel="noopener">github.com/Nibalslim/onescreen</a>.</p>
+        </li>
+        <li>
+          <p class="pub-meta">Software release · December 2026 · MIT</p>
+          <h3><a href="https://github.com/Nibalslim/robin-windows" target="_blank" rel="noopener">Robin for Windows: a reviewed port of an open-source search engine</a></h3>
+          <p>Windows port preserving upstream MIT attribution, independently reviewed before publication with six fixes applied. 316 automated tests passing on Linux; Windows launcher verification in progress.</p>
+        </li>
+        <li>
+          <p class="pub-meta">Software release · December 2026 · MIT</p>
+          <h3><a href="https://github.com/Nibalslim/roomsense-csi" target="_blank" rel="noopener">RoomSense CSI: WiFi channel-state intrusion detection</a></h3>
+          <p>Python detection core, TypeScript dashboard, and ESP32 firmware. Live hardware connection is the primary path; simulation is labeled simulated. 70/70 tests passing; physical RF accuracy not yet claimed.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="team">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">05</span><h2>Team</h2></div>
+      <div class="team">
+        <article class="person">
+          <div class="avatar" aria-hidden="true">NS</div>
+          <div>
+            <h3>Nibal Sleem</h3>
+            <p class="role">Founder</p>
+            <p>Computer science researcher and software builder. Leads NS Research's work on coding agents, desktop AI, and applied sensing, and is responsible for the lab's published systems — from design and implementation to independent verification before release.</p>
+            <p class="person-links">
+              <a href="https://www.linkedin.com/in/nibal-sleem-19692925a" target="_blank" rel="noopener">LinkedIn ↗</a>
+              <a href="https://github.com/Nibalslim" target="_blank" rel="noopener">GitHub ↗</a>
+              <a href="mailto:nibal@nsresearch.me">nibal@nsresearch.me</a>
+            </p>
+          </div>
+        </article>
+        <article class="person note">
+          <div>
+            <h3>How we work</h3>
+            <p>NS Research is deliberately small and independent. Work is published openly, tested against its own specification, and described with its limits. We collaborate with external reviewers and open-source contributors on a per-project basis.</p>
+            <p class="person-links"><a href="https://www.linkedin.com/company/nsresearch" target="_blank" rel="noopener">NS Research on LinkedIn ↗</a></p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section id="contact" class="contact">
     <div class="wrap">
-      <div class="sec-head"><span class="num">04</span><h2>Contact</h2></div>
+      <div class="sec-head"><span class="num">06</span><h2>Contact</h2></div>
       <p>For research collaboration, model access, or questions about our projects, reach us by email. You can also find all of our work on GitHub.</p>
       <p class="email"><a id="contact-email" href="mailto:nibal@nsresearch.me">nibal@nsresearch.me</a></p>
       <p><a href="https://www.linkedin.com/company/nsresearch">LinkedIn — NS Research</a> · <a href="https://www.linkedin.com/in/nibal-sleem-19692925a">Nibal Sleem</a></p>
@@ -145,7 +212,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span data-org>© 2026 NS Research. All projects open source under MIT unless noted.</span>
+    <span data-org>© 2026 NS Research · nsresearch.me · All projects open source under MIT unless noted.</span>
     <span><a href="https://github.com/Nibalslim" target="_blank" rel="noopener">github.com/Nibalslim</a></span>
   </div>
 </footer>
