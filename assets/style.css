@@ -272,3 +272,25 @@ footer{margin-left:288px}
   .sidebar .tabbar{flex-direction:row;overflow-x:auto;overflow-y:hidden}
   .sidebar .tabbar a{flex:0 0 auto}
 }
+
+/* Full-height sidebar fix: overflow-x:hidden on html/body breaks
+   position:sticky, so use clip + a fixed desktop sidebar. */
+html,body{overflow-x:clip}
+body{display:flex;flex-direction:column;min-height:100dvh}
+.layout{flex:1 0 auto;width:100%}
+footer{flex-shrink:0}
+@media(min-width:861px){
+  .layout{display:block;min-height:0}
+  .sidebar{
+    position:fixed;left:0;top:0;bottom:0;width:288px;height:100dvh;
+    overflow-y:auto;overscroll-behavior:contain;z-index:30;
+  }
+  .content{margin-left:288px;min-height:100dvh}
+  footer{margin-left:288px}
+}
+@media(max-width:860px){
+  .layout{display:block}
+  .sidebar{position:sticky;top:0;height:auto;z-index:30}
+  .content{margin-left:0}
+  footer{margin-left:0}
+}
