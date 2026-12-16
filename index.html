@@ -428,6 +428,14 @@ aside::-webkit-scrollbar,.sidebar::-webkit-scrollbar{display:none}
 .timeline-strip{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px;padding:0;list-style:none}
 .timeline-strip li{font-family:var(--mono);font-size:12px;border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--muted);background:var(--card)}
 .timeline-strip b{color:var(--accent)}
+
+/* About expansion */
+.about-stories{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.about-criteria{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.about-criteria{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.about-criteria{grid-template-columns:1fr}}
+.about-criteria .crit-num{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--accent);margin-bottom:10px}
+@media(max-width:640px){.about-stories{grid-template-columns:1fr}}
 </style>
 <script>
   /* ============================================================
@@ -504,6 +512,84 @@ aside::-webkit-scrollbar,.sidebar::-webkit-scrollbar{display:none}
       <div class="sec-head"><span class="num">01</span><h2>About</h2></div>
       <p class="lede" data-org>NS Research was founded by Nibal Sleem, a computer science researcher based in Lebanon. We are deliberately small: a focused team building practical AI software rather than demos.</p>
       <p class="lede">Our standard is simple — if we claim something works, it is tested, documented, and available for anyone to inspect. Where a system is simulated or untested on real hardware, we say so plainly.</p>
+      <p class="research-note">Most of our projects start the same way: somebody hits a real, annoying problem, the existing tools either do not exist, do not work here, or demand an account, a key, and a manual before they do anything — and we ask whether we can build the honest version ourselves. This page explains how we choose what to build, and where each of our current projects actually came from.</p>
+
+      <h3 class="subhead">How we choose our projects</h3>
+      <p class="research-note">We are a small team, so every project has to earn its place. An idea has to pass five tests before it becomes NS Research work. If it fails one, we park it — no matter how exciting it sounds in a pitch.</p>
+      <div class="focus about-criteria">
+        <div>
+          <p class="crit-num">01</p>
+          <h3>A real problem</h3>
+          <p>Someone specific has to feel this problem in real life — a driver waiting for a bus that may not come, a building arguing over generator bills, a person who just wants to know where a film is streaming in their country. If we cannot name the user and the moment it hurts, it is not a project yet.</p>
+        </div>
+        <div>
+          <p class="crit-num">02</p>
+          <h3>Buildable by us</h3>
+          <p>We have to be able to build the smallest real version with the skills, hardware, and budget we actually have. Low-cost parts, commodity sensors, open-weight models, and software that runs on ordinary machines. A project that only works with equipment nobody here can buy or maintain will not survive contact with reality.</p>
+        </div>
+        <div>
+          <p class="crit-num">03</p>
+          <h3>Testable</h3>
+          <p>“Working” has to be definable before we build. Every project starts with a written definition of its job and the tests that prove it — which is how JARVIS, Robin, and RoomSense CSI reached 490 automated tests between them. If we cannot test a claim, we do not make the claim.</p>
+        </div>
+        <div>
+          <p class="crit-num">04</p>
+          <h3>Publishable</h3>
+          <p>We publish what we build: code, tests, and honest labels for what is live, what is simulated, and what is still upcoming. If a project cannot be shown in the open — because it depends on hiding how it works — it does not fit how NS Research operates.</p>
+        </div>
+        <div>
+          <p class="crit-num">05</p>
+          <h3>Ready for a pilot</h3>
+          <p>Finally, there has to be a plausible first real user: a person, a building, a school, a pharmacy, a bus owner, a parking operator. We would rather pilot a small system with one real partner and learn from it than polish a demo nobody ever touches. That is why our 2027 timeline is built around pilots, not launches.</p>
+        </div>
+        <div>
+          <p class="crit-num">—</p>
+          <h3>What we say no to</h3>
+          <p>Demos dressed up as products, simulated results presented as real, and tools that make the user do the setup work. If a person has to create accounts, paste API keys, or edit configuration files before the thing works, we consider that our bug, not their job.</p>
+        </div>
+      </div>
+
+      <h3 class="subhead">Where our projects came from</h3>
+      <p class="research-note">None of these started as a business plan. Each one started as a specific frustration — and each one taught us something that shaped the next.</p>
+      <div class="focus about-stories">
+        <div>
+          <p class="area-kicker">2024–2026 · Published</p>
+          <h3>JARVIS</h3>
+          <p>JARVIS began in 2024 with a simple irritation: AI assistants could talk about your computer all day, but none of them could actually operate it — and the ones that tried asked for blind trust. We wanted an assistant that could take a command, turn it into a checked step-by-step plan, and stop the moment you told it to.</p>
+          <p>That trust problem became the design. JARVIS classifies every input as a question or a command, answers questions with gated web search, and executes commands only as verified plans, with encrypted memory, a kill switch, a safety gate, and a full audit log. It is published under MIT with 104 automated tests passing; hands-on Windows testing of the hotkey and real APIs is still honestly listed as ongoing work.</p>
+        </div>
+        <div>
+          <p class="area-kicker">2026 · Live</p>
+          <h3>OneScreen</h3>
+          <p>OneScreen came from the most ordinary question on the internet: “where can I watch this?” — followed immediately by the harder version, “where can I watch this <em>in my country</em>, on a service I actually have?” Existing answers were scattered, out of date, or locked behind accounts.</p>
+          <p>So we built the version we wanted as users: open the page, type a title, see where it streams, rents, or sells across 139 countries — no download, no account, no API key. OneScreen also taught us our hardest honesty lesson: an early version searched a baked-in catalog while sounding live. We rebuilt it with true live search and labeled the catalog fallback as catalog mode, in plain language, on the page.</p>
+        </div>
+        <div>
+          <p class="area-kicker">2025–2026 · Published</p>
+          <h3>Robin for Windows</h3>
+          <p>Robin started as someone else’s good idea. The original open-source Robin is a dark-web search engine, but it was not built for Windows users — and most of the people who might need it for legitimate security research are on Windows.</p>
+          <p>Our contribution was the unglamorous part: porting it properly, keeping the upstream MIT attribution, independently reviewing the code before publishing, and fixing what the review found. The port ships with 316 automated tests passing on Linux, and we say plainly that the Windows launcher still needs final verification on real Windows hardware.</p>
+        </div>
+        <div>
+          <p class="area-kicker">2025–2026 · Published</p>
+          <h3>RoomSense CSI</h3>
+          <p>RoomSense CSI came from a question about privacy: why does detecting whether someone is in a room require a camera recording them? WiFi signals already bend and reflect around every room — channel state information (CSI) can reveal movement without recording a single image of anyone.</p>
+          <p>We built a Python detection core, a TypeScript dashboard, and ESP32 firmware around that idea, with live hardware connection as the primary path. Simulation exists for development and is labeled simulated wherever it appears; our 70/70 tests validate the detection logic, and we do not claim physical RF accuracy until it is measured on real hardware in real rooms.</p>
+        </div>
+        <div>
+          <p class="area-kicker">In progress</p>
+          <h3>GVS Racing</h3>
+          <p>GVS Racing is our vestibular and motion research for racing simulation. Racing rigs can reproduce steering forces and visuals in remarkable detail, yet the motion cues your inner ear expects are mostly missing — and that mismatch is a big part of why simulated driving still feels wrong.</p>
+          <p>It is our most hardware-bound project, which is exactly why it is still in progress rather than announced with a date. The research question — how motion cues affect driver performance and immersion — has to be answered with real hardware and real drivers, and we will publish what we measure, not what we hope.</p>
+        </div>
+        <div>
+          <p class="area-kicker">Upcoming · 2027</p>
+          <h3>Smart infrastructure, bus &amp; medicine</h3>
+          <p>Our 2027 projects come from watching everyday systems run on paper, phone calls, and guesswork: parking paid in cash, electricity and water billed by hand, buildings splitting generator costs from a notebook, riders waiting for privately owned buses with no idea if one is coming, and people afraid to ask basic questions about their own medicine.</p>
+          <p>So the timeline targets those frustrations directly — RFID/QR parking meters and prepaid utility meters people can pay online, fair generator billing, a private-bus app where owners sign up and riders see live location, estimated arrival, and “not working today” status, and a plain-language AI medicine assistant that gives information only, is not medical advice, and always points people back to a doctor or pharmacist. These are upcoming, not built — and labeled that way until they are real.</p>
+        </div>
+      </div>
+      <p class="research-note">Have a problem that passes our five tests — or a site, building, school, pharmacy, or bus route where a pilot could run? Contact <a href="mailto:sales@nsresearch.me">sales@nsresearch.me</a>. We agree scope first, build, and you pay when it works.</p>
     </div>
   </section>
 
