@@ -6,7 +6,7 @@
 <title>NS Research — Open-source AI research</title>
 <meta name="description" content="NS Research is a small independent research organization building open-source AI tools: coding agents, desktop assistants, streaming discovery, and WiFi sensing.">
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
-<link rel="stylesheet" href="assets/style.css?v=8">
+<link rel="stylesheet" href="assets/style.css?v=9">
 <script>
   /* ============================================================
      ORGANIZATION NAME — change it here, it updates everywhere.
@@ -106,21 +106,21 @@
       <div class="sec-head"><span class="num">03</span><h2>Projects</h2></div>
       <div class="projects">
 
-        <article class="project">
+        <article class="project" data-project="jarvis" tabindex="0" role="button" aria-label="Read more about this project">
           <p class="tag">Desktop AI</p>
           <h3>JARVIS</h3>
           <p>A Windows desktop AI assistant that classifies input as question or command, answers with gated web search, and executes commands as verified multi-step plans. Persistent memory with encrypted secrets, a kill switch, a safety gate, and a full audit log. Verified before release: 104 automated tests passing (1 skipped), clean secret scan, and a green Windows build in CI.</p>
-          <div class="meta">
+          <p class="read-more">Read more →</p><div class="meta">
             <span class="status">Published · MIT</span>
             <span class="links"><a href="https://github.com/Nibalslim/JARVIS" target="_blank" rel="noopener">GitHub ↗</a></span>
           </div>
         </article>
 
-        <article class="project">
+        <article class="project" data-project="onescreen" tabindex="0" role="button" aria-label="Read more about this project">
           <p class="tag">Streaming discovery</p>
           <h3>OneScreen</h3>
           <p>Search any film or series and see where it streams, rents, or sells in your country — live catalog search across 139 countries with posters, ratings, and trailers. No account, no API key: open the page and search. True live search via a serverless proxy — the static catalog fallback is labeled as such.</p>
-          <div class="meta">
+          <p class="read-more">Read more →</p><div class="meta">
             <span class="status">Live</span>
             <span class="links">
               <a href="https://onescreen-inky.vercel.app/" target="_blank" rel="noopener">Visit ↗</a>
@@ -129,26 +129,27 @@
           </div>
         </article>
 
-        <article class="project">
+        <article class="project" data-project="robin" tabindex="0" role="button" aria-label="Read more about this project">
           <p class="tag">Privacy tooling</p>
           <h3>Robin for Windows</h3>
           <p>A Windows port of the open-source Robin dark-web search engine, with the original MIT attribution preserved. Independently reviewed before release, with 316 automated tests passing.</p>
-          <div class="meta">
+          <p class="read-more">Read more →</p><div class="meta">
             <span class="status">Published · MIT</span>
             <span class="links"><a href="https://github.com/Nibalslim/robin-windows" target="_blank" rel="noopener">GitHub ↗</a></span>
           </div>
         </article>
 
-        <article class="project">
+        <article class="project" data-project="roomsense" tabindex="0" role="button" aria-label="Read more about this project">
           <p class="tag">WiFi sensing</p>
           <h3>RoomSense CSI</h3>
           <p>Intrusion detection from WiFi channel state information: a Python core, a TypeScript dashboard, and ESP32 firmware. Live hardware connection is the primary path; simulation is clearly labeled. 70 of 70 tests passing.</p>
-          <div class="meta">
+          <p class="read-more">Read more →</p><div class="meta">
             <span class="status">Published · MIT</span>
             <span class="links"><a href="https://github.com/Nibalslim/roomsense-csi" target="_blank" rel="noopener">GitHub ↗</a></span>
           </div>
         </article>
 
+        <article class="project" data-project="gvs" tabindex="0" role="button" aria-label="Read more about GVS racing"><p class="tag">Racing research</p><h3>GVS Racing</h3><p>Vestibular and motion research for racing — an upcoming NS Research project exploring how motion cues affect driver performance and immersion.</p><p class="read-more">Read more →</p><div class="meta"><span class="status">In progress</span><span class="links"><a href="mailto:sales@nsresearch.me">Ask us ↗</a></span></div></article>
       </div>
     </div>
   </section>
@@ -267,6 +268,34 @@
  const h=location.hash.slice(1);
  if(alias[h]){history.replaceState(null,'','#'+alias[h]);}
  fromHash(false);
+})();
+</script>
+<div class="project-detail" id="project-detail" hidden role="dialog" aria-modal="true" aria-labelledby="pd-title"><div class="pd-backdrop" data-close></div><div class="pd-card"><button class="pd-close" data-close>← Back</button><p class="tag" id="pd-tag"></p><h3 id="pd-title"></h3><div id="pd-body"></div><dl class="pd-facts" id="pd-facts"></dl><div class="pd-links" id="pd-links"></div></div></div>
+<script>
+const PROJECTS={
+jarvis:{tag:'Desktop AI · 2024–2026',title:'JARVIS',body:['A Windows desktop AI assistant that classifies input as question or command, answers with gated web search, and executes commands as verified multi-step plans.','Persistent memory with encrypted secrets, a kill switch, a safety gate, and a full audit log. CAPTCHA/2FA commands ask the user first; scheduled jobs can never self-approve.','Verified before release with a clean secret scan and a green Windows CI build. Hands-on Windows testing is ongoing and stated as such.'],facts:{Status:'Published · MIT',Tests:'104 passing, 1 skipped',Tech:'Python · Windows · SQLite',Links:'GitHub'},links:[['GitHub ↗','https://github.com/Nibalslim/JARVIS']]},
+onescreen:{tag:'Streaming discovery · Live',title:'OneScreen',body:['Search any film or series and see where it streams, rents, or sells in your country — live catalog search across 139 countries with posters, ratings, and trailers.','No account, no API key: open the page and search. True live search via a serverless proxy; the static catalog fallback is honestly labeled catalog mode.'],facts:{Status:'Live',Coverage:'139 countries',Tech:'JavaScript · Vercel serverless',Search:'Live (JustWatch proxy)'},links:[['Visit live ↗','https://onescreen-inky.vercel.app/'],['GitHub ↗','https://github.com/Nibalslim/onescreen']]},
+robin:{tag:'Privacy tooling · 2025–2026',title:'Robin for Windows',body:['A Windows port of the open-source Robin dark-web search engine, preserving the original MIT attribution.','Independently reviewed before release with six fixes applied. Windows launcher verification is in progress and stated as such.'],facts:{Status:'Published · MIT',Tests:'316 passing (Linux)',Tech:'Python · Tor · Windows',Upstream:'apurvsinghgautam/robin'},links:[['GitHub ↗','https://github.com/Nibalslim/robin-windows']]},
+roomsense:{tag:'WiFi sensing · 2025–2026',title:'RoomSense CSI',body:['Intrusion detection from WiFi channel state information — no cameras. A Python detection core, a TypeScript dashboard, and ESP32 firmware.','Live ESP32 hardware connection is the primary path; simulation and replay are clearly labeled simulated. Alerts are off by default. Physical RF accuracy is not yet claimed.'],facts:{Status:'Published · MIT',Tests:'70 / 70 passing',Tech:'Python · TypeScript · ESP32',Hardware:'ESP32 (live-first)'},links:[['GitHub ↗','https://github.com/Nibalslim/roomsense-csi']]},
+gvs:{tag:'Racing research · In progress',title:'GVS Racing',body:['Vestibular and motion research for racing: how motion cues affect driver performance, comfort, and immersion.','An upcoming, hardware-bound NS Research project. Details will be published as the work progresses — contact sales if you want to collaborate.'],facts:{Status:'In progress',Area:'Vestibular / motion',Tech:'Hardware + software',Contact:'sales@nsresearch.me'},links:[['Contact sales ↗','mailto:sales@nsresearch.me']]}
+};
+(function(){
+ const modal=document.getElementById('project-detail');
+ function open(k){const d=PROJECTS[k];if(!d)return;
+  document.getElementById('pd-tag').textContent=d.tag;
+  document.getElementById('pd-title').textContent=d.title;
+  document.getElementById('pd-body').innerHTML=d.body.map(x=>'<p>'+x+'</p>').join('');
+  document.getElementById('pd-facts').innerHTML=Object.entries(d.facts).map(([a,b])=>'<div><dt>'+a+'</dt><dd>'+b+'</dd></div>').join('');
+  document.getElementById('pd-links').innerHTML=d.links.map(([a,b])=>'<a class="btn primary" target="_blank" rel="noopener" href="'+b+'">'+a+'</a>').join('');
+  modal.hidden=false;document.body.style.overflow='hidden';modal.querySelector('.pd-close').focus();}
+ function close(){modal.hidden=true;document.body.style.overflow='';}
+ document.querySelectorAll('[data-project]').forEach(c=>{
+  c.addEventListener('click',e=>{if(e.target.closest('a'))return;open(c.dataset.project);});
+  c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(c.dataset.project);}});
+ });
+ modal.querySelectorAll('[data-close]').forEach(el=>el.addEventListener('click',close));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)close();});
+ if(location.hash.startsWith('#project-'))open(location.hash.slice(9));
 })();
 </script>
 </body>
