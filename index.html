@@ -413,6 +413,21 @@ aside::-webkit-scrollbar,.sidebar::-webkit-scrollbar{display:none}
 @media(max-width:860px) and (prefers-reduced-motion:reduce){
   .sidebar,.drawer-backdrop{transition:none}
 }
+
+/* Research expansion + upcoming projects */
+.research-note{margin-top:26px;max-width:820px;color:var(--muted);font-size:16.5px;line-height:1.75}
+.research-note + .research-note{margin-top:14px}
+.focus p + p{margin-top:12px}
+.focus ul{margin:16px 0 0;padding-left:18px;color:var(--muted);font-size:14.5px;line-height:1.65}
+.focus li + li{margin-top:6px}
+.focus .area-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.subhead{font-family:var(--serif);font-size:30px;font-weight:600;margin:64px 0 14px}
+.sub-lede{color:var(--muted);font-size:16.5px;line-height:1.7;max-width:820px;margin-bottom:30px}
+.project.upcoming{border-style:dashed}
+.project .release{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.timeline-strip{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px;padding:0;list-style:none}
+.timeline-strip li{font-family:var(--mono);font-size:12px;border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--muted);background:var(--card)}
+.timeline-strip b{color:var(--accent)}
 </style>
 <script>
   /* ============================================================
@@ -495,25 +510,89 @@ aside::-webkit-scrollbar,.sidebar::-webkit-scrollbar{display:none}
   <section id="research" class="tab-panel" data-panel="research">
     <div class="wrap">
       <div class="sec-head"><span class="num">02</span><h2>Research areas</h2></div>
-      <p class="lede">Four applied areas, one standard: working systems, published code, and results stated with their limits — including what has not yet been tested on real hardware.</p>
+      <p class="lede">Applied research with one standard: working systems, published code, and results stated with their limits — including what is planned, what is simulated, and what has not yet been tested on real hardware.</p>
+      <p class="research-note">NS Research works on problems that sit between software and the physical world: AI agents that have to operate real computers safely, sensors that have to work in real rooms, and everyday services — parking, water, electricity, transport, medicine information — that still run on phone calls, paper, and guesswork in many places. We would rather ship a small system that genuinely works for a real user than a large demo that only works on a stage.</p>
+      <p class="research-note">Every project follows the same path. First we define the job precisely: who uses it, what “working” means, and how we will test it. Then we build the smallest real version, test it against that definition, and publish what we found — including the failures and the parts that are not proven yet. Where a result comes from simulation, we label it simulated. Where hardware has not been tested in the field, we say so. That honesty is not a disclaimer; it is the research method.</p>
+      <p class="research-note">Our current work spans six areas. The first four are published or live today. The last two — smart infrastructure and applied AI for everyday services — are where our 2027–2027 release timeline is focused, with prototypes moving toward pilots with real partners.</p>
       <div class="focus">
         <div>
+          <p class="area-kicker">Published · Ongoing</p>
           <h3>Coding agents</h3>
-          <p>Hosted and open-weight models for software engineering, agent tooling, and the interfaces developers actually work in.</p>
+          <p>Hosted and open-weight models for software engineering, agent tooling, and the interfaces developers actually work in. We study how coding agents behave on real tasks — not benchmark prompts — and where they break: setup friction, context limits, tool calling, permissions, and the cost of running them every day.</p>
+          <p>A recurring finding drives much of this work: the model is rarely the hardest part. Connecting tools, signing in to services, editing configuration files, and recovering from a crashed session are what stop people. Our upcoming Better OpenCode work (Q1 2027) attacks exactly that layer — one-click tool setup and a desktop experience that stays fast and keeps your sessions.</p>
+          <ul>
+            <li>Agent reliability on multi-step, real-repository tasks</li>
+            <li>One-click MCP/tool setup instead of manual configuration</li>
+            <li>Free and open-weight model lanes, measured honestly</li>
+            <li>Permissions that protect the user without blocking the work</li>
+          </ul>
         </div>
         <div>
+          <p class="area-kicker">Published · JARVIS</p>
           <h3>Desktop AI</h3>
-          <p>Assistants that operate a real computer — verified multi-step plans, memory, and safety gates with an audit trail.</p>
+          <p>Assistants that operate a real computer — verified multi-step plans, memory, and safety gates with an audit trail. JARVIS, our Windows desktop assistant, classifies input as a question or a command, answers questions with gated web search, and executes commands only as checked, step-by-step plans the user can stop at any moment.</p>
+          <p>The research questions here are about trust. How does an assistant prove it understood a command before acting? What should it remember, how should secrets be encrypted, and when must it stop and ask? Sensitive actions ask first, scheduled jobs can never approve themselves, and every action is written to an audit log the user can inspect.</p>
+          <ul>
+            <li>Question vs. command classification and plan verification</li>
+            <li>Encrypted persistent memory with a kill switch</li>
+            <li>Safety gates, approvals, and full audit logging</li>
+            <li>Voice-first control of everyday desktop work</li>
+          </ul>
         </div>
         <div>
+          <p class="area-kicker">Live · OneScreen</p>
           <h3>Streaming discovery</h3>
-          <p>Live search across catalogs and countries so people can find where a film or series is actually available.</p>
+          <p>Live search across catalogs and countries so people can find where a film or series is actually available. OneScreen answers a simple question — “where can I watch this, in my country, right now?” — across 139 countries, with posters, ratings, and trailers, and no account or API key for the person searching.</p>
+          <p>The research interest is data honesty at consumer scale. Catalogs change daily, availability differs by country and by rent/buy/subscription, and a cached answer presented as live is a wrong answer. OneScreen searches live through a serverless proxy, and where a static catalog fallback is used, the page labels it catalog mode in plain language.</p>
+          <ul>
+            <li>Live availability across stream, rent, and buy</li>
+            <li>139-country coverage with honest data labeling</li>
+            <li>Zero-setup search: open the page, type, watch</li>
+            <li>Watchlists and “pick for me” discovery</li>
+          </ul>
         </div>
         <div>
+          <p class="area-kicker">Published · RoomSense CSI</p>
           <h3>WiFi sensing</h3>
-          <p>Channel state information (CSI) from commodity hardware for presence and intrusion detection, without cameras.</p>
+          <p>Channel state information (CSI) from commodity hardware for presence and intrusion detection, without cameras. RoomSense CSI uses the way WiFi signals bend and reflect around a room to detect movement, with a Python detection core, a TypeScript dashboard, and ESP32 firmware.</p>
+          <p>Cameras are the obvious way to watch a space, and the most invasive. CSI sensing is interesting precisely because it detects presence without recording images of anyone. Live ESP32 hardware connection is the primary path in our system; simulation and replay exist for development and are clearly labeled simulated, and physical RF accuracy is claimed only where it has been measured.</p>
+          <ul>
+            <li>Presence and intrusion detection without cameras</li>
+            <li>Live ESP32 connection first, simulation labeled</li>
+            <li>Calibration, degraded-state handling, and alerting</li>
+            <li>Privacy-preserving sensing for homes and small sites</li>
+          </ul>
+        </div>
+        <div>
+          <p class="area-kicker">Upcoming · 2027–2027</p>
+          <h3>Smart infrastructure &amp; metering</h3>
+          <p>The systems people pay for every day — parking, electricity, water, generator power, waste collection — are still metered and billed by hand in many towns. Our smart-infrastructure line builds low-cost meters and sensors that report usage, accept payment online or by tapping an RFID card or QR code, and give both the customer and the operator a clear, live balance.</p>
+          <p>The engineering constraints are practical, not theoretical: hardware must be cheap, installation must be simple, connectivity drops, power cuts happen, and a meter that stops working when the internet does is worse than the manual system it replaced. We design for offline tolerance, prepaid balances, and transparent billing first, and add dashboards second. Pilots are planned across parking, utility metering, generator billing, water tanks, school air quality, waste bins, and pharmacy cold-chain monitoring through 2027 and into early 2027.</p>
+          <ul>
+            <li>RFID/QR parking meters with online payment</li>
+            <li>Prepaid electricity and water meters with app top-up</li>
+            <li>Shared-building generator billing, split fairly</li>
+            <li>Water-tank, air-quality, waste, and cold-chain sensors</li>
+          </ul>
+        </div>
+        <div>
+          <p class="area-kicker">Upcoming · 2027</p>
+          <h3>Applied AI for everyday services</h3>
+          <p>Two everyday problems where good software is still missing: understanding medicine, and knowing where your bus is. Our AI medicine assistant (Q2 2027) will let people ask plain-language questions about a medicine — what it is for, how it is usually taken, what to watch out for — privately, in their own words. It provides information only, is not medical advice, and will direct people to a doctor or pharmacist for decisions about their own treatment.</p>
+          <p>Our private bus app (Q3 2027) is built for the way transport actually works in many places: privately owned buses on informal routes. Owners sign up and share their bus’s live location; riders see where the bus is now, its estimated arrival time, and — just as important — whether it is not working that day, instead of waiting at the roadside for a bus that is never coming.</p>
+          <ul>
+            <li>Plain-language medicine information, private by design</li>
+            <li>Clear “not medical advice” boundaries and referrals</li>
+            <li>Live bus tracking with ETA for private operators</li>
+            <li>“Not working today” status riders can trust</li>
+          </ul>
         </div>
       </div>
+      <h3 class="subhead">How we work</h3>
+      <p class="research-note"><strong>Define, build, test, publish.</strong> Each project starts with a written definition of the job and its tests, is built as the smallest real system that does that job, and is verified against its own specification before release. Published projects ship with their test suites so anyone can check our claims.</p>
+      <p class="research-note"><strong>Honest labels.</strong> Live means live, simulated means simulated, and upcoming means not built yet. Target release dates on this site are plans, not promises — they move when pilot partners, hardware, or field testing say they should, and we update them rather than quietly missing them.</p>
+      <p class="research-note"><strong>Built for real conditions.</strong> Low-cost hardware, intermittent connectivity, prepaid balances, Arabic and English users, and people who should never need an account, an API key, or a manual to use the thing. If a system only works in a lab, it is not finished.</p>
+      <p class="research-note">Interested in piloting any of this — a parking operator, a building committee, a school, a pharmacy, a bus owner? Contact <a href="mailto:sales@nsresearch.me">sales@nsresearch.me</a>. We agree scope first, build, and you pay when it works.</p>
     </div>
   </section>
 
@@ -567,6 +646,28 @@ aside::-webkit-scrollbar,.sidebar::-webkit-scrollbar{display:none}
 
         <article class="project" data-project="gvs" tabindex="0" role="button" aria-label="Read more about GVS racing"><p class="tag">Racing research</p><h3>GVS Racing</h3><p>Vestibular and motion research for racing — an upcoming NS Research project exploring how motion cues affect driver performance and immersion.</p><p class="read-more">Read more →</p><div class="meta"><span class="status">In progress</span><span class="links"><a href="mailto:sales@nsresearch.me">Ask us ↗</a></span></div></article>
       </div>
+      <h3 class="subhead">Upcoming projects</h3>
+      <p class="sub-lede">What we are building next, with target release timelines. These are plans in active development — dates are targets and can move with pilot partners and field testing. Click any project to read more, or contact <a href="mailto:sales@nsresearch.me">sales@nsresearch.me</a> to pilot one.</p>
+      <ul class="timeline-strip">
+        <li><b>Q1 2027</b> Better OpenCode</li>
+        <li><b>Q2 2027</b> Parking · Utility meters · Medicine AI</li>
+        <li><b>Q3 2027</b> Generator billing · Water tank · Bus tracker</li>
+        <li><b>Q4 2027</b> Air quality · Waste bins</li>
+        <li><b>Q4 2027</b> Pharmacy cold-chain</li>
+      </ul>
+      <div class="projects">
+        <article class="project upcoming" data-project="better-opencode" tabindex="0" role="button" aria-label="Read more about Better OpenCode"><p class="tag">Coding agents</p><h3>Better OpenCode</h3><p>A desktop coding-agent experience where setup takes one click: connect tools and services without editing configuration files or creating OAuth clients by hand, keep your sessions across restarts, and stay fast on Windows. Built for developers who want the agent working, not the plumbing.</p><p class="read-more">Read more →</p><div class="meta"><span class="status">Upcoming</span><span class="release">Q1 2027</span></div></article>
+        <article class="project upcoming" data-project="parking-meters" tabindex="0" role="button" aria-label="Read more about Smart Parking Meters"><p class="tag">Smart infrastructure</p><h3>Smart Parking Meters</h3><p>Parking meters people can actually pay: tap an RFID card or scan a QR code, pay online, and see exactly how much time is left. Operators get live occupancy and revenue per meter instead of collecting cash and guessing.</p><p class="read-more">Read more →</p><div class="meta"><span class="status">Upcoming</span><span class="release">Q2 2027</span></div></article>
+        <article class="project upcoming" data-project="utility-meters" tabindex="0" role="button" aria-label="Read more about Prepaid Electricity &amp; Water Meters"><p class="tag">Smart infrastructure</p><h3>Prepaid Electricity &amp; Water Meters</h3><p>Prepaid smart meters for electricity and water with app top-up: customers see their balance and usage in real time, get low-balance warnings before they run out, and pay online or by RFID — no queues, no surprise cut-offs.</p><p class="read-more">Read more →</p><div class="meta"><span class="status">Upcoming</span><span class="release">Q2 2027</span></div></article>
+        <article class="project upcoming" data-project="medicine-ai" tabindex="0" role="button" aria-label="Read more about AI Medicine Assistant"><p class="tag">Applied AI · Health information</p><h3>AI Medicine Assistant</h3><p>Ask about a medicine in plain language — what it is for, how it is usually taken, common side effects, and what to watch out for — privately, without judgment. Information only: this is not medical advice, and it will always point you to a doctor or pharmacist for decisions about your treatment.</p><p class="read-more">Read more →</p><div class="meta"><span class="status">Upcoming</span><span class="release">Q2 2027</span></div></article>
+        <article class="project upcoming" data-project="generator-billing" tabindex="0" role="button" aria-label="Read more about Building Generator Billing"><p class="tag">Smart infrastructure</p><h3>Building Generator Billing</h3><p>Fair billing for shared building generators: each apartment’s consumption is metered, split transparently, and billed with a clear statement residents can check. No more arguments over handwritten notebooks and estimated shares.</p><p class="read-more">Read more →</p><div class="meta"><span class="status">Upcoming</span><span class="release">Q3 2027</span></div></article>
+        <article class="project upcoming" data-project="water-tank" tabindex="0" role="button" aria-label="Read more about Water Tank Monitor &amp; Delivery"><p class="tag">Smart infrastructure</p><h3>Water Tank Monitor &amp; Delivery</h3><p>A sensor that watches your water-tank level and warns you before it runs dry — and lets you order a delivery refill in one tap when it gets low. Built for homes and buildings that depend on tank water every day.</p><p class="read-more">Read more →</p><div class="meta"><span class="status">Upcoming</span><span class="release">Q3 2027</span></div></article>
+        <article class="project upcoming" data-project="bus-app" tabindex="0" role="button" aria-label="Read more about Private Bus Tracker"><p class="tag">Applied AI · Transport</p><h3>Private Bus Tracker</h3><p>An app for privately owned buses and the people who ride them. Bus owners sign up and share their live location; riders see where the bus is right now, its estimated arrival time, and whether it is not working that day — no more waiting for a bus that never comes.</p><p class="read-more">Read more →</p><div class="meta"><span class="status">Upcoming</span><span class="release">Q3 2027</span></div></article>
+        <article class="project upcoming" data-project="air-quality" tabindex="0" role="button" aria-label="Read more about School Air Quality Sensors"><p class="tag">Smart infrastructure</p><h3>School Air Quality Sensors</h3><p>Affordable air-quality sensors for classrooms that track CO₂, dust, and ventilation, with a simple dashboard for school staff. When the air gets stale, the room knows — and windows open before headaches do.</p><p class="read-more">Read more →</p><div class="meta"><span class="status">Upcoming</span><span class="release">Q4 2027</span></div></article>
+        <article class="project upcoming" data-project="waste-bins" tabindex="0" role="button" aria-label="Read more about Smart Waste Bins"><p class="tag">Smart infrastructure</p><h3>Smart Waste Bins</h3><p>Bins that report how full they are, so collection happens when it is needed instead of on a fixed route. Fewer overflowing bins, fewer wasted trips, and a live map for the collection team.</p><p class="read-more">Read more →</p><div class="meta"><span class="status">Upcoming</span><span class="release">Q4 2027</span></div></article>
+        <article class="project upcoming" data-project="cold-chain" tabindex="0" role="button" aria-label="Read more about Pharmacy Cold-Chain Monitor"><p class="tag">Smart infrastructure · Health</p><h3>Pharmacy Cold-Chain Monitor</h3><p>Continuous temperature monitoring for pharmacy fridges storing vaccines and temperature-sensitive medicine, with instant alerts when a fridge drifts out of range — before stock is ruined, not after.</p><p class="read-more">Read more →</p><div class="meta"><span class="status">Upcoming</span><span class="release">Q4 2027</span></div></article>
+      </div>
+
     </div>
   </section>
 
@@ -693,7 +794,17 @@ jarvis:{tag:'Desktop AI · 2024–2026',title:'JARVIS',body:['A Windows desktop 
 onescreen:{tag:'Streaming discovery · Live',title:'OneScreen',body:['Search any film or series and see where it streams, rents, or sells in your country — live catalog search across 139 countries with posters, ratings, and trailers.','No account, no API key: open the page and search. True live search via a serverless proxy; the static catalog fallback is honestly labeled catalog mode.'],facts:{Status:'Live',Coverage:'139 countries',Tech:'JavaScript · Vercel serverless',Search:'Live (JustWatch proxy)'},links:[['Visit live ↗','https://onescreen-inky.vercel.app/'],['GitHub ↗','https:///onescreen']]},
 robin:{tag:'Privacy tooling · 2025–2026',title:'Robin for Windows',body:['A Windows port of the open-source Robin dark-web search engine, preserving the original MIT attribution.','Independently reviewed before release with six fixes applied. Windows launcher verification is in progress and stated as such.'],facts:{Status:'Published · MIT',Tests:'316 passing (Linux)',Tech:'Python · Tor · Windows',Upstream:'apurvsinghgautam/robin'},links:[['GitHub ↗','https:///robin-windows']]},
 roomsense:{tag:'WiFi sensing · 2025–2026',title:'RoomSense CSI',body:['Intrusion detection from WiFi channel state information — no cameras. A Python detection core, a TypeScript dashboard, and ESP32 firmware.','Live ESP32 hardware connection is the primary path; simulation and replay are clearly labeled simulated. Alerts are off by default. Physical RF accuracy is not yet claimed.'],facts:{Status:'Published · MIT',Tests:'70 / 70 passing',Tech:'Python · TypeScript · ESP32',Hardware:'ESP32 (live-first)'},links:[['GitHub ↗','https:///roomsense-csi']]},
-gvs:{tag:'Racing research · In progress',title:'GVS Racing',body:['Vestibular and motion research for racing: how motion cues affect driver performance, comfort, and immersion.','An upcoming, hardware-bound NS Research project. Details will be published as the work progresses — contact sales if you want to collaborate.'],facts:{Status:'In progress',Area:'Vestibular / motion',Tech:'Hardware + software',Contact:'sales@nsresearch.me'},links:[['Contact sales ↗','mailto:sales@nsresearch.me']]}
+gvs:{tag:'Racing research · In progress',title:'GVS Racing',body:['Vestibular and motion research for racing: how motion cues affect driver performance, comfort, and immersion.','An upcoming, hardware-bound NS Research project. Details will be published as the work progresses — contact sales if you want to collaborate.'],facts:{Status:'In progress',Area:'Vestibular / motion',Tech:'Hardware + software',Contact:'sales@nsresearch.me'},links:[['Contact sales ↗','mailto:sales@nsresearch.me']]},
+'better-opencode':{tag:'Coding agents · Upcoming',title:'Better OpenCode',body:['A desktop coding-agent experience built around one idea: setup should take one click. Connecting tools and services (MCP servers, drive access, model providers) today means OAuth clients, JSON configuration files, and debugging why a panel is empty. Better OpenCode replaces that with a guided catalog — pick the tool, sign in, done.','It is also built for the complaints developers actually have: sessions and projects that survive restarts and updates, a model picker that remembers your choices, sane permissions, and performance that stays responsive on Windows instead of leaking memory through a long session.','Target release Q1 2027. Users connect their own model accounts and keys; free-model presets are planned so getting started costs nothing.'],facts:{Status:'Upcoming',Target:'Q1 2027',Area:'Coding agents',Platform:'Desktop · Windows-first'},links:[['Contact sales ↗','mailto:sales@nsresearch.me']]},
+'parking-meters':{tag:'Smart infrastructure · Upcoming',title:'Smart Parking Meters',body:['Parking meters designed for how people actually pay: tap an RFID card, scan a QR code, or pay online from a phone — and see exactly how much paid time remains. No coins, no paper tickets, no guessing whether the meter expired.','For operators and municipalities, each meter reports live occupancy, payments, and faults to a dashboard, so pricing, enforcement, and maintenance are based on data instead of cash collection rounds. Meters are designed to keep working through connectivity drops and sync when the network returns.','Target release Q2 2027, starting with a pilot site. Parking operators interested in piloting can contact sales.'],facts:{Status:'Upcoming',Target:'Q2 2027',Area:'Smart infrastructure',Payment:'RFID · QR · Online'},links:[['Contact sales ↗','mailto:sales@nsresearch.me']]},
+'utility-meters':{tag:'Smart infrastructure · Upcoming',title:'Prepaid Electricity & Water Meters',body:['Prepaid smart meters for electricity and water that customers control from an app: live balance, real-time usage, low-balance warnings before credit runs out, and top-up online or by tapping an RFID card.','Prepaid metering only works if it is transparent. Every unit consumed and every payment is visible to the customer, cut-offs never come as a surprise, and operators get accurate consumption data without manual meter-reading rounds. The system is designed for intermittent connectivity, with the meter keeping an authoritative local balance.','Target release Q2 2027. Suitable for buildings, compounds, and small utility operators.'],facts:{Status:'Upcoming',Target:'Q2 2027',Area:'Smart infrastructure',Payment:'App · RFID · Online'},links:[['Contact sales ↗','mailto:sales@nsresearch.me']]},
+'medicine-ai':{tag:'Applied AI · Upcoming',title:'AI Medicine Assistant',body:['An AI assistant you can ask about medicine in plain language: what a medicine is for, how it is usually taken, common side effects, interactions to watch out for, and what questions to ask your doctor or pharmacist. Questions are private — many people avoid asking about a medicine out of embarrassment, and this is built for exactly those moments.','The boundary is explicit and built into every answer: this provides general information only and is not medical advice. It does not diagnose, does not prescribe, and will direct you to a doctor or pharmacist for any decision about your own treatment — and to emergency care where symptoms sound urgent.','Target release Q2 2027, in Arabic and English.'],facts:{Status:'Upcoming',Target:'Q2 2027',Area:'Health information',Note:'Not medical advice'},links:[['Contact sales ↗','mailto:sales@nsresearch.me']]},
+'generator-billing':{tag:'Smart infrastructure · Upcoming',title:'Building Generator Billing',body:['Shared building generators run on trust and handwritten notebooks — and billing disputes follow. This system meters each apartment’s actual generator consumption and splits the fuel and maintenance cost transparently, with a clear statement every resident can check.','Building committees get automatic monthly billing, payment tracking, and alerts for unusual consumption that may mean a fault or a leak in the system. Residents see exactly what they used and what they owe, which ends most arguments before they start.','Target release Q3 2027.'],facts:{Status:'Upcoming',Target:'Q3 2027',Area:'Smart infrastructure',For:'Buildings & compounds'},links:[['Contact sales ↗','mailto:sales@nsresearch.me']]},
+'water-tank':{tag:'Smart infrastructure · Upcoming',title:'Water Tank Monitor & Delivery',body:['A level sensor for rooftop and ground water tanks that shows exactly how much water is left, warns you before the tank runs dry, and tracks daily usage so leaks and waste become visible.','When the level gets low, ordering a delivery refill is one tap in the app — and delivery companies see confirmed orders with tank size and location instead of phone tag. Homes and buildings that depend on delivered water stop discovering an empty tank in the middle of a shower.','Target release Q3 2027.'],facts:{Status:'Upcoming',Target:'Q3 2027',Area:'Smart infrastructure',Hardware:'Tank level sensor'},links:[['Contact sales ↗','mailto:sales@nsresearch.me']]},
+'bus-app':{tag:'Transport · Upcoming',title:'Private Bus Tracker',body:['Built for privately owned buses on the routes formal transit does not cover. Bus owners sign up, register their bus and route, and share the bus’s live location from the driver’s phone — no special hardware needed to start.','Riders open the app and see where their bus is right now on the map, its estimated arrival time at their stop, and the status that matters most on informal routes: whether the bus is not working today. Owners set working days and hours, mark a day off in one tap, and riders stop waiting at the roadside for a bus that is never coming.','Target release Q3 2027. Bus owners who want to join the pilot can contact sales.'],facts:{Status:'Upcoming',Target:'Q3 2027',Area:'Transport',For:'Bus owners & riders'},links:[['Contact sales ↗','mailto:sales@nsresearch.me']]},
+'air-quality':{tag:'Smart infrastructure · Upcoming',title:'School Air Quality Sensors',body:['Affordable classroom sensors that continuously track CO₂, airborne dust, temperature, and humidity, with a simple dashboard that tells school staff one thing clearly: whether the air in each room is fresh enough for students to concentrate.','Stale, CO₂-heavy classrooms measurably hurt attention. When a room crosses a threshold, staff get a prompt to ventilate — a window opened at the right time instead of headaches by noon. Schools also get a record of air quality over time for parents and administrators.','Target release Q4 2027, with a school pilot planned.'],facts:{Status:'Upcoming',Target:'Q4 2027',Area:'Smart infrastructure',For:'Schools'},links:[['Contact sales ↗','mailto:sales@nsresearch.me']]},
+'waste-bins':{tag:'Smart infrastructure · Upcoming',title:'Smart Waste Bins',body:['Waste bins fitted with fill-level sensors that report how full they are, so collection routes are planned around reality: full bins get emptied, empty bins get skipped, and overflowing bins stop being discovered by smell.','Municipalities, campuses, and compounds get a live map of bin levels, collection history, and alerts for bins filling faster than expected. Fewer wasted trips means lower fuel cost and cleaner streets with the same fleet.','Target release Q4 2027.'],facts:{Status:'Upcoming',Target:'Q4 2027',Area:'Smart infrastructure',For:'Cities & campuses'},links:[['Contact sales ↗','mailto:sales@nsresearch.me']]},
+'cold-chain':{tag:'Smart infrastructure · Upcoming',title:'Pharmacy Cold-Chain Monitor',body:['Continuous temperature monitoring for pharmacy and clinic fridges that store vaccines and temperature-sensitive medicine. A sensor in each fridge reports around the clock and alerts staff instantly when temperature drifts out of the safe range — during a power cut, a door left open, or a failing compressor.','Cold-chain failures are usually discovered after the stock is ruined. This system catches the excursion while it is happening, keeps an auditable temperature log for inspections, and works through connectivity and power interruptions with local buffering and battery backup.','Target release Q4 2027.'],facts:{Status:'Upcoming',Target:'Q4 2027',Area:'Health infrastructure',For:'Pharmacies & clinics'},links:[['Contact sales ↗','mailto:sales@nsresearch.me']]}
 };
 (function(){
  const modal=document.getElementById('project-detail');
