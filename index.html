@@ -6,7 +6,7 @@
 <title>NS Research — Open-source AI research</title>
 <meta name="description" content="NS Research is a small independent research organization building open-source AI tools: coding agents, desktop assistants, streaming discovery, and WiFi sensing.">
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
-<link rel="stylesheet" href="assets/style.css?v=99">
+<link rel="stylesheet" href="assets/style.css?v=100">
 <script>
   /* ============================================================
      ORGANIZATION NAME — change it here, it updates everywhere.
@@ -25,8 +25,17 @@
 </head>
 <body>
 
+<header class="mobile-topbar">
+  <button class="hamburger" id="drawer-open" type="button" aria-label="Open menu" aria-controls="site-sidebar" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="mobile-brand" href="#about" data-tab="about"><img src="assets/logo.svg" alt="" width="34" height="34"><span data-org>NS Research</span></a>
+</header>
+<div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+
 <div class="layout">
-<aside class="sidebar">
+<aside class="sidebar" id="site-sidebar" aria-label="Site navigation">
+  <button class="drawer-close" id="drawer-close" type="button" aria-label="Close menu">✕</button>
   <a class="brand" href="#about" data-tab="about" aria-label="NS Research — home">
     <img src="assets/logo.svg" alt="" width="52" height="52">
     <span class="brand-text"><span data-org>NS Research</span><small>Independent research · Open source</small></span>
@@ -296,6 +305,27 @@ gvs:{tag:'Racing research · In progress',title:'GVS Racing',body:['Vestibular a
  modal.querySelectorAll('[data-close]').forEach(el=>el.addEventListener('click',close));
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)close();});
  if(location.hash.startsWith('#project-'))open(location.hash.slice(9));
+})();
+</script>
+<script>
+(function(){
+  const openBtn=document.getElementById('drawer-open');
+  const closeBtn=document.getElementById('drawer-close');
+  const backdrop=document.getElementById('drawer-backdrop');
+  const sidebar=document.getElementById('site-sidebar');
+  if(!openBtn||!sidebar||!backdrop) return;
+  function setDrawer(open){
+    document.body.classList.toggle('drawer-open',open);
+    openBtn.setAttribute('aria-expanded',String(open));
+    backdrop.hidden=!open;
+    document.body.style.overflow=open?'hidden':'';
+    if(open&&closeBtn) closeBtn.focus();
+  }
+  openBtn.addEventListener('click',()=>setDrawer(true));
+  if(closeBtn) closeBtn.addEventListener('click',()=>setDrawer(false));
+  backdrop.addEventListener('click',()=>setDrawer(false));
+  sidebar.querySelectorAll('[data-tab]').forEach(a=>a.addEventListener('click',()=>setDrawer(false)));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('drawer-open'))setDrawer(false);});
 })();
 </script>
 </body>
