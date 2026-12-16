@@ -333,3 +333,5 @@ footer{flex-shrink:0}
 .pd-facts dd{font-size:15px}
 .pd-links{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
 @media(max-width:640px){.pd-card{padding:28px 22px}.pd-facts{grid-template-columns:1fr}.project-detail{padding:14px}}
+aside, .sidebar{scrollbar-width:none}
+aside::-webkit-scrollbar,.sidebar::-webkit-scrollbar{display:none}
