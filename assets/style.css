@@ -142,14 +142,25 @@ footer{padding:44px 0 56px}
   img{max-width:100%}
 }
 
-/* Tabs */
+/* Proper tab UI */
+.tab-shell{padding-top:36px;padding-bottom:72px}
+.tabbar{display:flex;gap:6px;background:#eeebe3;border:1px solid var(--line);border-radius:16px;padding:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;box-shadow:0 1px 2px rgba(20,19,16,.04)}
+.tabbar::-webkit-scrollbar{display:none}
+.tabbar a{flex:1 0 auto;text-align:center;text-decoration:none;font-size:15px;font-weight:600;color:var(--muted);padding:12px 18px;border-radius:11px;border:1px solid transparent;white-space:nowrap;transition:background .2s,color .2s,box-shadow .2s,transform .15s}
+.tabbar a:hover{color:var(--ink);background:rgba(255,255,255,.65)}
+.tabbar a.active{background:var(--ink);color:var(--paper);box-shadow:0 6px 16px rgba(20,19,16,.22)}
+.tabbar a:active{transform:scale(.98)}
+.tab-panels{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 44px rgba(20,19,16,.07);overflow:hidden}
+.tab-panels section{padding:56px 0;border-bottom:1px solid var(--line)}
+.tab-panels section:last-of-type{border-bottom:0}
 .tab-panel[hidden]{display:none!important}
-.nav nav a{padding:8px 2px;border-bottom:2px solid transparent}
-.nav nav a.active{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}
+@keyframes tabIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.tab-panels.tab-in .tab-panel:not([hidden]){animation:tabIn .32s ease both}
 @media(max-width:760px){
-  .nav{flex-direction:column;align-items:flex-start;gap:4px}
-  .nav nav{width:100%;overflow-x:auto;flex-wrap:nowrap;gap:22px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  .nav nav::-webkit-scrollbar{display:none}
-  .nav nav a{display:block!important;flex:0 0 auto}
+  .tab-shell{padding-top:24px;padding-bottom:48px}
+  .tabbar{border-radius:14px;padding:5px}
+  .tabbar a{flex:0 0 auto;padding:11px 16px;font-size:14.5px}
+  .tab-panels{border-radius:16px;margin-top:14px}
+  .tab-panels section{padding:40px 0}
 }
-.nav{height:auto;min-height:64px}
+@media(prefers-reduced-motion:reduce){.tab-panels.tab-in .tab-panel:not([hidden]){animation:none}}
