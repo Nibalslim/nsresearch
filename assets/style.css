@@ -108,5 +108,35 @@ footer{padding:44px 0 56px}
 @media(max-width:760px){
   .pubs li{grid-template-columns:1fr}
   .pubs li>p:last-child{grid-column:1}
-  .nav nav a:nth-child(2){display:none}
+}
+
+/* Mobile */
+@media(max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  .nav{height:auto;min-height:60px;padding-top:10px;padding-bottom:10px;gap:14px}
+  .brand{font-size:18px;white-space:nowrap;flex:0 0 auto}
+  .brand img{width:30px;height:30px}
+  .nav nav{gap:16px;padding:4px 0}
+  .nav nav a{white-space:nowrap;font-size:13.5px}
+  .nav nav a:nth-child(1),.nav nav a:nth-child(2),.nav nav a:nth-child(4){display:none}
+  .hero{padding:56px 0 48px}
+  .hero h1{font-size:38px}
+  .hero p{font-size:17px}
+  .stats{grid-template-columns:1fr 1fr;margin-top:44px}
+  .stats div{padding:18px}
+  .stats dt{font-size:30px}
+  section{padding:52px 0}
+  .sec-head{margin-bottom:30px;gap:12px}
+  .sec-head h2{font-size:28px}
+  .lede{font-size:17px}
+  .focus{grid-template-columns:1fr;margin-top:36px}
+  .focus div{padding:22px}
+  .projects,.team{grid-template-columns:1fr}
+  .project,.person{padding:24px}
+  .person{flex-direction:column;gap:16px}
+  .pubs{margin-top:36px}
+  .pubs li{padding:24px 0}
+  .contact .email{font-size:20px;word-break:break-word}
+  img{max-width:100%}
 }
