@@ -6,7 +6,7 @@
 <title>NS Research — Open-source AI research</title>
 <meta name="description" content="NS Research is a small independent research organization building open-source AI tools: coding agents, desktop assistants, streaming discovery, and WiFi sensing.">
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
-<link rel="stylesheet" href="assets/style.css?v=5">
+<link rel="stylesheet" href="assets/style.css?v=6">
 <script>
   /* ============================================================
      ORGANIZATION NAME — change it here, it updates everywhere.
@@ -25,14 +25,26 @@
 </head>
 <body>
 
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="#"><img src="assets/logo.svg" alt="" width="34" height="34"><span data-org>NS Research</span></a>
-  </div>
-</header>
+<div class="layout">
+<aside class="sidebar">
+  <a class="brand" href="#about" data-tab="about"><img src="assets/logo.svg" alt="" width="38" height="38"><span data-org>NS Research</span></a>
+  <p class="side-tag">Independent research · Open source</p>
+  <nav class="tabbar" role="tablist" aria-label="Site sections">
+      <a href="#about" data-tab="about" role="tab">About</a>
+      <a href="#research" data-tab="research" role="tab">Research</a>
+      <a href="#projects" data-tab="projects" role="tab">Projects</a>
+      <a href="#publications" data-tab="publications" role="tab">Publications</a>
+      <a href="#team" data-tab="team" role="tab">Team</a>
+      <a href="#work-with-us" data-tab="sales" role="tab">Sales</a>
+      <a href="#contact" data-tab="contact" role="tab">Contact</a>
+  </nav>
+  <p class="side-foot"><a href="mailto:support@nsresearch.me">support@nsresearch.me</a><br><a href="https://github.com/Nibalslim" target="_blank" rel="noopener">GitHub ↗</a></p>
+</aside>
+<main class="content">
 
-<main>
-  <div class="hero">
+  <div class="tab-shell">
+<div class="tab-panels">
+    <div class="hero tab-panel" data-panel="about">
     <div class="wrap">
       <p class="eyebrow">Independent research · Open source</p>
       <h1>We build AI tools in the open, and ship them.</h1>
@@ -49,18 +61,6 @@
       </dl>
     </div>
   </div>
-
-  <div class="tab-shell wrap">
-    <nav class="tabbar" role="tablist" aria-label="Site sections">
-      <a href="#about" data-tab="about" role="tab">About</a>
-      <a href="#research" data-tab="research" role="tab">Research</a>
-      <a href="#projects" data-tab="projects" role="tab">Projects</a>
-      <a href="#publications" data-tab="publications" role="tab">Publications</a>
-      <a href="#team" data-tab="team" role="tab">Team</a>
-      <a href="#work-with-us" data-tab="sales" role="tab">Sales</a>
-      <a href="#contact" data-tab="contact" role="tab">Contact</a>
-    </nav>
-    <div class="tab-panels">
   <section id="about" class="tab-panel" data-panel="about">
     <div class="wrap">
       <div class="sec-head"><span class="num">01</span><h2>About</h2></div>
@@ -218,7 +218,7 @@
     </div>
   </div>
 </main>
-
+</div>
 <footer>
   <div class="wrap foot">
     <span data-org>© 2026 NS Research · nsresearch.me · All projects open source under MIT unless noted.</span>
@@ -239,10 +239,10 @@
    document.querySelectorAll('.tabbar [data-tab]').forEach(a=>{
      const on=a.dataset.tab===name;
      a.classList.toggle('active',on);
-     if(on){a.setAttribute('aria-selected','true');a.scrollIntoView({block:'nearest',inline:'center'});}else a.setAttribute('aria-selected','false');
+     if(on){a.setAttribute('aria-selected','true');(()=>{const bar=a.closest('.tabbar');if(bar&&bar.scrollWidth>bar.clientWidth)bar.scrollTo({left:a.offsetLeft-bar.clientWidth/2+a.clientWidth/2,behavior:'smooth'})})();}else a.setAttribute('aria-selected','false');
    });
    const box=document.querySelector('.tab-panels'); if(box){box.classList.remove('tab-in');void box.offsetWidth;box.classList.add('tab-in');}
-   if(scroll){const el=document.querySelector('.tab-shell'); if(el) el.scrollIntoView({behavior:'smooth',block:'start'});}
+   if(scroll){const el=document.querySelector('.content'); if(el) el.scrollIntoView({behavior:'smooth',block:'start'});}
  }
  function fromHash(scroll){show(location.hash.replace('#','')||'about',scroll);}
  tabs.forEach(a=>a.addEventListener('click',e=>{
