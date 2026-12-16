@@ -164,3 +164,38 @@ footer{padding:44px 0 56px}
   .tab-panels section{padding:40px 0}
 }
 @media(prefers-reduced-motion:reduce){.tab-panels.tab-in .tab-panel:not([hidden]){animation:none}}
+
+/* Sidebar layout */
+.layout{display:grid;grid-template-columns:264px 1fr;min-height:100vh}
+.sidebar{position:sticky;top:0;height:100vh;padding:34px 26px;border-right:1px solid var(--line);background:#f3f1ea;display:flex;flex-direction:column;gap:8px}
+.sidebar .brand{font-size:22px}
+.side-tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:6px 0 28px 50px}
+.sidebar .tabbar{flex-direction:column;background:transparent;border:0;box-shadow:none;padding:0;overflow:visible;gap:4px}
+.sidebar .tabbar a{text-align:left;flex:none;padding:13px 16px;border-radius:12px;font-size:16px}
+.sidebar .tabbar a.active{background:var(--ink);color:var(--paper)}
+.side-foot{margin-top:auto;font-size:14px;color:var(--muted);line-height:2}
+.side-foot a{text-decoration:none}.side-foot a:hover{color:var(--accent)}
+.content{min-width:0;padding:0 44px}
+.content .wrap{max-width:920px;padding:0}
+.tab-shell{padding-top:36px}
+.hero{padding:64px 0 52px}
+footer{margin-left:264px}
+@media(max-width:860px){
+ .layout{grid-template-columns:1fr}
+ .sidebar{position:sticky;top:0;height:auto;padding:16px 20px 12px;border-right:0;border-bottom:1px solid var(--line);z-index:20;background:rgba(243,241,234,.96);backdrop-filter:blur(8px)}
+ .side-tag,.side-foot{display:none}
+ .sidebar .brand{font-size:19px}
+ .sidebar .tabbar{flex-direction:row;overflow-x:auto;margin-top:12px;padding-bottom:4px}
+ .sidebar .tabbar a{padding:10px 16px;font-size:14.5px}
+ .content{padding:0 20px}
+ footer{margin-left:0}
+ .hero{padding:44px 0 40px}
+}
+.tab-panels section .wrap,.hero .wrap{padding:0 40px;max-width:none}
+#ml-form{display:flex;flex-wrap:wrap;gap:10px}
+#ml-form input{min-width:0!important;flex:1 1 200px}
+@media(max-width:860px){.tab-panels section .wrap,.hero .wrap{padding:0 22px}}
+.content,.tab-shell,.tab-panels{max-width:100%;overflow-x:hidden}
+.lede{overflow-wrap:break-word}
+.layout>*{min-width:0}
+.sidebar .tabbar{max-width:100%}
