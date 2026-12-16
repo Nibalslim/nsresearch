@@ -6,7 +6,7 @@
 <title>NS Research — Open-source AI research</title>
 <meta name="description" content="NS Research is a small independent research organization building open-source AI tools: coding agents, desktop assistants, streaming discovery, and WiFi sensing.">
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
-<link rel="stylesheet" href="assets/style.css?v=3">
+<link rel="stylesheet" href="assets/style.css?v=4">
 <script>
   /* ============================================================
      ORGANIZATION NAME — change it here, it updates everywhere.
@@ -29,13 +29,13 @@
   <div class="wrap nav">
     <a class="brand" href="#"><img src="assets/logo.svg" alt="" width="34" height="34"><span data-org>NS Research</span></a>
     <nav>
-      <a href="#about">About</a>
-      <a href="#research">Research</a>
-      <a href="#projects">Projects</a>
-      <a href="#publications">Publications</a>
-      <a href="#team">Team</a>
-      <a href="#work-with-us">Sales</a>
-      <a href="#contact">Contact</a>
+      <a href="#about" data-tab="about">About</a>
+      <a href="#research" data-tab="research">Research</a>
+      <a href="#projects" data-tab="projects">Projects</a>
+      <a href="#publications" data-tab="publications">Publications</a>
+      <a href="#team" data-tab="team">Team</a>
+      <a href="#work-with-us" data-tab="sales">Sales</a>
+      <a href="#contact" data-tab="contact">Contact</a>
     </nav>
   </div>
 </header>
@@ -47,7 +47,7 @@
       <h1>We build AI tools in the open, and ship them.</h1>
       <p data-org>NS Research is a small research organization working on coding agents, desktop AI assistants, and applied sensing. Everything we publish is open source and tested against its own specification.</p>
       <div class="actions">
-        <a class="btn primary" href="#projects">See our projects</a>
+        <a class="btn primary" href="#projects" data-tab="projects">See our projects</a>
         <a class="btn ghost" href="https://github.com/Nibalslim" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
       <dl class="stats">
@@ -59,7 +59,7 @@
     </div>
   </div>
 
-  <section id="about">
+  <section id="about" class="tab-panel" data-panel="about">
     <div class="wrap">
       <div class="sec-head"><span class="num">01</span><h2>About</h2></div>
       <p class="lede" data-org>NS Research was founded by Nibal Sleem, a computer science researcher based in Lebanon. We are deliberately small: a focused team building practical AI software rather than demos.</p>
@@ -67,7 +67,7 @@
     </div>
   </section>
 
-  <section id="research">
+  <section id="research" class="tab-panel" data-panel="research">
     <div class="wrap">
       <div class="sec-head"><span class="num">02</span><h2>Research areas</h2></div>
       <p class="lede">Four applied areas, one standard: working systems, published code, and results stated with their limits — including what has not yet been tested on real hardware.</p>
@@ -92,7 +92,7 @@
     </div>
   </section>
 
-  <section id="projects">
+  <section id="projects" class="tab-panel" data-panel="projects">
     <div class="wrap">
       <div class="sec-head"><span class="num">03</span><h2>Projects</h2></div>
       <div class="projects">
@@ -144,7 +144,7 @@
     </div>
   </section>
 
-  <section id="publications">
+  <section id="publications" class="tab-panel" data-panel="publications">
     <div class="wrap">
       <div class="sec-head"><span class="num">04</span><h2>Publications &amp; technical reports</h2></div>
       <p class="lede">Software releases and technical notes. Each entry links to the public repository, where code, documentation, and test suites can be inspected directly.</p>
@@ -173,7 +173,7 @@
     </div>
   </section>
 
-  <section id="team">
+  <section id="team" class="tab-panel" data-panel="team">
     <div class="wrap">
       <div class="sec-head"><span class="num">05</span><h2>Team</h2></div>
       <div class="team">
@@ -194,7 +194,7 @@
     </div>
   </section>
 
-  <section id="collaborations">
+  <section id="collaborations" class="tab-panel" data-panel="about">
     <div class="wrap">
       <div class="sec-head"><span class="num">06</span><h2>Collaborations</h2></div>
       <p class="lede">I am the founder, with 5 employees — a team of 6 and growing, working non-stop on fun and problem-solving projects. Founder Nibal Sleem is a white-hat cybersecurity researcher, software developer and AI researcher with a degree in general electronics, currently pursuing a second degree in computer science.</p>
@@ -203,9 +203,9 @@
     </div>
   </section>
 
-  <section id="services"><div class="wrap"><div class="sec-head"><span class="num">07</span><h2>Services</h2></div><p class="lede">AI research and prototyping, cybersecurity research, custom software for delivery and rural-area platforms, and open-source tooling.</p><p class="lede">We are growing — interested in research, software or security work with us? Contact nibal@nsresearch.me or support@nsresearch.me.</p></div></section>
-<section id="work-with-us"><div class="wrap"><div class="sec-head"><span class="num">08</span><h2>Work with us</h2></div><p class="lede">Have an idea? Contact <a href="mailto:sales@nsresearch.me">sales@nsresearch.me</a> and we can build it for you — AI tools, cybersecurity research, custom software and delivery platforms.</p><p class="lede">No payments upfront. We agree scope first, build, and you pay when it works.</p><p class="lede">Join our mailing list for project releases and research updates.</p><form onsubmit="event.preventDefault();location.href='mailto:support@nsresearch.me?subject=Join mailing list&body='+encodeURIComponent(this.email.value)"><input type="email" name="email" required placeholder="you@email.com" style="padding:12px;border:1px solid #ccc;border-radius:8px;min-width:240px"> <button type="submit" style="padding:12px 20px;border-radius:8px;cursor:pointer">Join mailing list</button></form></div></section>
-<section id="contact" class="contact">
+  <section id="services" class="tab-panel" data-panel="sales"><div class="wrap"><div class="sec-head"><span class="num">07</span><h2>Services</h2></div><p class="lede">AI research and prototyping, cybersecurity research, custom software for delivery and rural-area platforms, and open-source tooling.</p><p class="lede">We are growing — interested in research, software or security work with us? Contact nibal@nsresearch.me or support@nsresearch.me.</p></div></section>
+<section id="work-with-us" class="tab-panel" data-panel="sales"><div class="wrap"><div class="sec-head"><span class="num">08</span><h2>Work with us</h2></div><p class="lede">Have an idea? Contact <a href="mailto:sales@nsresearch.me">sales@nsresearch.me</a> and we can build it for you — AI tools, cybersecurity research, custom software and delivery platforms.</p><p class="lede">No payments upfront. We agree scope first, build, and you pay when it works.</p><p class="lede">Join our mailing list for project releases and research updates.</p><form onsubmit="event.preventDefault();location.href='mailto:support@nsresearch.me?subject=Join mailing list&body='+encodeURIComponent(this.email.value)"><input type="email" name="email" required placeholder="you@email.com" style="padding:12px;border:1px solid #ccc;border-radius:8px;min-width:240px"> <button type="submit" style="padding:12px 20px;border-radius:8px;cursor:pointer">Join mailing list</button></form></div></section>
+<section id="contact" class="tab-panel contact" data-panel="contact">
     <div class="wrap">
       <div class="sec-head"><span class="num">07</span><h2>Contact</h2></div>
       <p>For research collaboration, model access, or questions about our projects, reach us by email. You can also find all of our work on GitHub.</p>
@@ -222,5 +222,35 @@
   </div>
 </footer>
 
+
+<script>
+(function(){
+ const panels=[...document.querySelectorAll('.tab-panel')];
+ const tabs=[...document.querySelectorAll('[data-tab]')];
+ const valid=new Set(tabs.map(a=>a.dataset.tab));
+ function show(name,scroll){
+   name={'work-with-us':'sales','services':'sales','collaborations':'about'}[name]||name;
+   if(!valid.has(name)) name='about';
+   panels.forEach(s=>s.hidden=s.dataset.panel!==name);
+   document.querySelectorAll('nav [data-tab]').forEach(a=>{
+     const on=a.dataset.tab===name;
+     a.classList.toggle('active',on);
+     if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+   });
+   if(scroll){const el=document.querySelector(`.tab-panel[data-panel="${name}"]:not([hidden])`); if(el) el.scrollIntoView({behavior:'smooth',block:'start'});}
+ }
+ function fromHash(scroll){show(location.hash.replace('#','')||'about',scroll);}
+ tabs.forEach(a=>a.addEventListener('click',e=>{
+   const name=a.dataset.tab;
+   if(location.hash==='#'+a.getAttribute('href').slice(1)){e.preventDefault();show(name,true);}
+ }));
+ window.addEventListener('hashchange',()=>fromHash(true));
+ // alias hashes
+ const alias={'work-with-us':'sales','services':'sales','collaborations':'about'};
+ const h=location.hash.slice(1);
+ if(alias[h]){history.replaceState(null,'','#'+alias[h]);}
+ fromHash(false);
+})();
+</script>
 </body>
 </html>
