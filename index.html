@@ -539,8 +539,8 @@ aside::-webkit-scrollbar,.sidebar::-webkit-scrollbar{display:none}
         
       </div>
       <dl class="stats">
-        <div><dt>4</dt><dd>Published open-source projects</dd></div>
-        <div><dt>490</dt><dd>Automated tests across JARVIS, Robin &amp; RoomSense</dd></div>
+        <div><dt>5</dt><dd>Published open-source projects</dd></div>
+        <div><dt>597</dt><dd>Automated tests across JARVIS, Robin, RoomSense &amp; MOTO6809</dd></div>
         <div><dt>139</dt><dd>Countries covered by OneScreen live search</dd></div>
         <div><dt>MIT</dt><dd>License on published code, unless noted</dd></div>
       </dl>
@@ -580,7 +580,7 @@ aside::-webkit-scrollbar,.sidebar::-webkit-scrollbar{display:none}
             <span class="when">2025–2026</span>
             <div>
               <h4>Growing slowly, shipping projects</h4>
-              <p>The team grows one person at a time to six, each hire matched to work that needed doing. Robin for Windows and RoomSense CSI are built and published, JARVIS matures, and OneScreen goes live — 490 automated tests across our published systems.</p>
+              <p>The team grows one person at a time to six, each hire matched to work that needed doing. Robin for Windows and RoomSense CSI are built and published, JARVIS matures, and OneScreen goes live, and the rebuilt MOTO6809 simulator is published with its original authors credited — 597 automated tests across our published systems.</p>
             </div>
           </li>
           <li>
@@ -616,7 +616,7 @@ aside::-webkit-scrollbar,.sidebar::-webkit-scrollbar{display:none}
         <div>
           <p class="crit-num">03</p>
           <h3>Testable</h3>
-          <p>“Working” has to be definable before we build. Every project starts with a written definition of its job and the tests that prove it — which is how JARVIS, Robin, and RoomSense CSI reached 490 automated tests between them. If we cannot test a claim, we do not make the claim.</p>
+          <p>“Working” has to be definable before we build. Every project starts with a written definition of its job and the tests that prove it — which is how JARVIS, Robin, RoomSense CSI, and MOTO6809 reached 597 automated tests between them. If we cannot test a claim, we do not make the claim.</p>
         </div>
         <div>
           <p class="crit-num">04</p>
@@ -661,6 +661,12 @@ aside::-webkit-scrollbar,.sidebar::-webkit-scrollbar{display:none}
           <h3>RoomSense CSI</h3>
           <p>RoomSense CSI came from a question about privacy: why does detecting whether someone is in a room require a camera recording them? WiFi signals already bend and reflect around every room — channel state information (CSI) can reveal movement without recording a single image of anyone.</p>
           <p>We built a Python detection core, a TypeScript dashboard, and ESP32 firmware around that idea, with live hardware connection as the primary path. Simulation exists for development and is labeled simulated wherever it appears; our 70/70 tests validate the detection logic, and we do not claim physical RF accuracy until it is measured on real hardware in real rooms.</p>
+        </div>
+        <div>
+          <p class="area-kicker">2026 · Published</p>
+          <h3>MOTO6809</h3>
+          <p>MOTO6809 started as a student-built Motorola 6809 simulator that could not be downloaded or run on an ordinary PC — the decoding logic was buried inside the interface code and broken in places. We rebuilt it with a new, UI-independent assembler and interpreter engine, then rewired the original-style Swing interface around it.</p>
+          <p>Before publishing, we tracked down the original authors — Bilal Zineddine, Riadi Yahia, Achraf Sehlaoui, Nizar Senbati, and Yasmine Hamdani — credited all five, and published under MIT with permission from those who replied. Their instruction tables then served as a checklist to complete the instruction set: v1.0.1 ships with 107 automated tests and French, English, and Arabic interfaces.</p>
         </div>
         <div>
           <p class="area-kicker">In progress</p>
@@ -816,6 +822,18 @@ aside::-webkit-scrollbar,.sidebar::-webkit-scrollbar{display:none}
           </div>
         </article>
 
+        <article class="project" data-project="moto6809" tabindex="0" role="button" aria-label="Read more about MOTO6809">
+          <p class="tag">Education · Emulation</p>
+          <h3>MOTO6809</h3>
+          <p>A rebuilt Motorola 6809 simulator: a new two-pass assembler and interpreter engine under the original-style interface, with the complete instruction set checked against the original authors' tables. All five original authors are credited, published under MIT with their permission. 107 automated tests passing, in French, English, and Arabic.</p>
+          <p class="read-more">Read more →</p><div class="meta">
+            <span class="status">Published · MIT · v1.0.1</span>
+            <span class="links">
+              <a href="https://github.com/ns-research-me/moto6809" target="_blank" rel="noopener">GitHub ↗</a>
+            </span>
+          </div>
+        </article>
+
         <article class="project" data-project="gvs" tabindex="0" role="button" aria-label="Read more about GVS racing"><p class="tag">Racing research</p><h3>GVS Racing</h3><p>Vestibular and motion research for racing — an upcoming NS Research project exploring how motion cues affect driver performance and immersion.</p><p class="read-more">Read more →</p><div class="meta"><span class="status">In progress</span><span class="links"><a href="mailto:sales@nsresearch.me">Ask us ↗</a></span></div></article>
       </div>
       <h3 class="subhead">Upcoming projects</h3>
@@ -867,6 +885,11 @@ aside::-webkit-scrollbar,.sidebar::-webkit-scrollbar{display:none}
           <p class="pub-meta">Software release · 2025–2026 · MIT</p>
           <h3><a href="https://github.com/Nibalslim/roomsense-csi" target="_blank" rel="noopener">RoomSense CSI: WiFi sensing for intrusion detection</a></h3>
           <p>Python detection core, TypeScript dashboard, and ESP32 firmware. Live hardware connection is the primary path; simulation is labeled simulated. 70/70 tests passing; physical RF accuracy not yet claimed.</p>
+        </li>
+        <li>
+          <p class="pub-meta">Software release · December 2026 · MIT · v1.0.1</p>
+          <h3><a href="https://github.com/ns-research-me/moto6809" target="_blank" rel="noopener">MOTO6809: a rebuilt Motorola 6809 simulator</a></h3>
+          <p>New assembler/interpreter engine under the original-style interface, complete instruction set verified against the original authors' tables, 107 tests passing, French/English/Arabic. Original authors Bilal Zineddine, Riadi Yahia, Achraf Sehlaoui, Nizar Senbati, and Yasmine Hamdani credited; published with permission.</p>
         </li>
       </ol>
     </div>
@@ -965,6 +988,15 @@ aside::-webkit-scrollbar,.sidebar::-webkit-scrollbar{display:none}
             <p>NS Research now has a public home: this site, company email, and a LinkedIn company page. Everything we have published — JARVIS, OneScreen, Robin for Windows, and RoomSense CSI — is collected here with honest status labels, test counts, and links to the code.</p>
             <p>We are a team of 6 and growing, working with MUBS University and ABAAD on awareness and research initiatives, and with smaller companies building software for delivery apps in rural areas. Sales and pilot enquiries go to sales@nsresearch.me — no payments upfront: we agree scope first, build, and you pay when it works.</p>
             <a class="post-link" href="#projects" data-tab="projects">See our projects →</a>
+          </div>
+        </li>
+        <li class="post">
+          <p class="post-meta">December 18, 2026<br>Releases</p>
+          <div>
+            <h3>MOTO6809 v1.0.1 published</h3>
+            <p>We published our rebuild of the MOTO6809 Motorola 6809 simulator under MIT. The original student project could not be downloaded or run properly, so we built a new assembler and interpreter engine, kept the original-style interface, and completed the instruction set using the original authors' own tables.</p>
+            <p>All five original authors — Bilal Zineddine, Riadi Yahia, Achraf Sehlaoui, Nizar Senbati, and Yasmine Hamdani — are credited in the repository, and the release went out with permission from those who replied. v1.0.1 ships with a Windows executable, 107 automated tests, and French, English, and Arabic interfaces.</p>
+            <a class="post-link" href="https://github.com/ns-research-me/moto6809" target="_blank" rel="noopener">See MOTO6809 on GitHub →</a>
           </div>
         </li>
         <li class="post">
@@ -1075,6 +1107,7 @@ jarvis:{tag:'Desktop AI · 2024–2026',title:'JARVIS',body:['A Windows desktop 
 onescreen:{tag:'Streaming discovery · Live',title:'OneScreen',body:['Search any film or series and see where it streams, rents, or sells in your country — live catalog search across 139 countries with posters, ratings, and trailers.','No account, no API key: open the page and search. True live search via a serverless proxy; the static catalog fallback is honestly labeled catalog mode.'],facts:{Status:'Live',Coverage:'139 countries',Tech:'JavaScript · Vercel serverless',Search:'Live (JustWatch proxy)'},links:[['Visit live ↗','https://onescreen-inky.vercel.app/'],['GitHub ↗','https://github.com/Nibalslim/onescreen']]},
 robin:{tag:'Privacy tooling · 2025–2026',title:'Robin for Windows',body:['A Windows port of the open-source Robin dark-web search engine, preserving the original MIT attribution.','Independently reviewed before release with six fixes applied. Windows launcher verification is in progress and stated as such.'],facts:{Status:'Published · MIT',Tests:'316 passing (Linux)',Tech:'Python · Tor · Windows',Upstream:'apurvsinghgautam/robin'},links:[['GitHub ↗','https://github.com/Nibalslim/robin-windows']]},
 roomsense:{tag:'WiFi sensing · 2025–2026',title:'RoomSense CSI',body:['Intrusion detection from WiFi channel state information — no cameras. A Python detection core, a TypeScript dashboard, and ESP32 firmware.','Live ESP32 hardware connection is the primary path; simulation and replay are clearly labeled simulated. Alerts are off by default. Physical RF accuracy is not yet claimed.'],facts:{Status:'Published · MIT',Tests:'70 / 70 passing',Tech:'Python · TypeScript · ESP32',Hardware:'ESP32 (live-first)'},links:[['GitHub ↗','https://github.com/Nibalslim/roomsense-csi']]},
+moto6809:{tag:'Education · Emulation · 2026',title:'MOTO6809',body:['A rebuilt Motorola 6809 simulator. The original student project had its decoding logic mixed inside the interface code and could not be downloaded or run on an ordinary PC, so we built a new UI-independent two-pass assembler and 6809 interpreter engine, then rewired the original-style Swing interface around it.','Before publishing, we contacted the original authors — Bilal Zineddine, Riadi Yahia, Achraf Sehlaoui, Nizar Senbati, and Yasmine Hamdani — credited all five, and published under MIT with permission from those who replied. Their instruction tables became the checklist that completed the instruction set in v1.0.1.','Ships with a Windows executable, examples, and French, English, and Arabic interfaces.'],facts:{Status:'Published · MIT · v1.0.1',Tests:'107 passing',Tech:'Java · Swing · Windows',Languages:'French · English · Arabic'},links:[['GitHub ↗','https://github.com/ns-research-me/moto6809'],['Download v1.0.1 ↗','https://github.com/ns-research-me/moto6809/releases/tag/v1.0.1']]},
 gvs:{tag:'Racing research · In progress',title:'GVS Racing',body:['Vestibular and motion research for racing: how motion cues affect driver performance, comfort, and immersion.','An upcoming, hardware-bound NS Research project. Details will be published as the work progresses — contact sales if you want to collaborate.'],facts:{Status:'In progress',Area:'Vestibular / motion',Tech:'Hardware + software',Contact:'sales@nsresearch.me'},links:[['Contact sales ↗','mailto:sales@nsresearch.me']]},
 'better-opencode':{tag:'Coding agents · Upcoming',title:'Better OpenCode',body:['A desktop coding-agent experience built around one idea: setup should take one click. Connecting tools and services (MCP servers, drive access, model providers) today means OAuth clients, JSON configuration files, and debugging why a panel is empty. Better OpenCode replaces that with a guided catalog — pick the tool, sign in, done.','It is also built for the complaints developers actually have: sessions and projects that survive restarts and updates, a model picker that remembers your choices, sane permissions, and performance that stays responsive on Windows instead of leaking memory through a long session.','Target release Q1 2027. Users connect their own model accounts and keys; free-model presets are planned so getting started costs nothing.'],facts:{Status:'Upcoming',Target:'Q1 2027',Area:'Coding agents',Platform:'Desktop · Windows-first'},links:[['Contact sales ↗','mailto:sales@nsresearch.me']]},
 'parking-meters':{tag:'Smart infrastructure · Upcoming',title:'Smart Parking Meters',body:['Parking meters designed for how people actually pay: tap an RFID card, scan a QR code, or pay online from a phone — and see exactly how much paid time remains. No coins, no paper tickets, no guessing whether the meter expired.','For operators and municipalities, each meter reports live occupancy, payments, and faults to a dashboard, so pricing, enforcement, and maintenance are based on data instead of cash collection rounds. Meters are designed to keep working through connectivity drops and sync when the network returns.','Target release Q2 2027, starting with a pilot site. Parking operators interested in piloting can contact sales.'],facts:{Status:'Upcoming',Target:'Q2 2027',Area:'Smart infrastructure',Payment:'RFID · QR · Online'},links:[['Contact sales ↗','mailto:sales@nsresearch.me']]},
